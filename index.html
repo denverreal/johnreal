@@ -1,455 +1,319 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>John Real Design and Build | Custom Deck Builder in Whitefish, MT</title>
-<meta name="description" content="John Real Design and Build creates custom high-end decks, outdoor kitchens, hot tub surrounds, and covered living spaces for mountain and lakefront homes in Whitefish, Montana and the greater Flathead Valley.">
-
-<link rel="icon" type="image/svg+xml" href="assets/img/logo-mark.svg">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-<link rel="stylesheet" href="assets/css/styles.css">
-
-<!-- Open Graph -->
-<meta property="og:title" content="John Real Design and Build | Custom Decks in Whitefish, MT">
-<meta property="og:description" content="High-end deck design and construction for Montana's mountain and lake homes — outdoor kitchens, hot tub surrounds, and covered living spaces.">
-<meta property="og:type" content="website">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>John Real Home Tech | Home Networks, WiFi &amp; Security Cameras in Whitefish, MT</title>
+  <meta name="description" content="John Real Home Tech designs and installs residential networks, whole-home WiFi, security cameras and smart home systems across Whitefish and the Flathead Valley.">
+  <link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-<!-- ==================== HEADER ==================== -->
-<header class="site-header">
-  <div class="container">
-    <a href="#top" class="brand">
-      <img src="assets/img/logo-light.svg" alt="John Real Design and Build" style="height:44px;width:auto;">
+<header class="site-header" id="top">
+  <div class="container header-inner">
+    <a href="#top" class="brand" aria-label="John Real Home Tech home">
+      <img src="assets/logo-light.svg" alt="John Real Home Tech" width="210" height="44">
     </a>
-
-    <nav class="nav-links" aria-label="Primary">
-      <a href="#portfolio">Portfolio</a>
-      <a href="#approach">Approach</a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="site-nav">
       <a href="#services">Services</a>
+      <a href="#projects">Projects</a>
       <a href="#process">Process</a>
       <a href="#area">Service Area</a>
-      <a href="#contact">Contact</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact" class="btn btn-sm">Get a Quote</a>
     </nav>
-
-    <div class="nav-right">
-      <span class="nav-phone">(406) 555-0148</span>
-      <a href="#contact" class="btn btn-outline">Start a Project</a>
-      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
   </div>
 </header>
 
-<!-- Mobile drawer -->
-<div class="nav-drawer">
-  <a href="#portfolio">Portfolio</a>
-  <a href="#approach">Approach</a>
-  <a href="#services">Services</a>
-  <a href="#process">Process</a>
-  <a href="#area">Service Area</a>
-  <a href="#contact">Contact</a>
-  <span class="nav-phone-mobile">(406) 555-0148</span>
-</div>
+<main>
 
-<!-- ==================== HERO ==================== -->
-<section class="hero" id="top">
-  <div class="hero-media">
-    <img src="https://plus.unsplash.com/premium_photo-1755612126428-7d90abb82376?w=1800&q=80&auto=format&fit=crop"
-         alt="Modern mountain home with a large custom deck overlooking the mountains at dusk">
-  </div>
-  <div class="hero-content">
-    <div class="container">
-      <span class="eyebrow">Whitefish, Montana · Design-Build</span>
-      <h1>Outdoor living, built for Big Sky country.</h1>
-      <p>John Real Design and Build creates custom decks, outdoor kitchens, and covered living spaces for mountain and lakefront homes across the Flathead Valley — engineered for heavy snow, built for long summer evenings.</p>
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid-bg" aria-hidden="true"></div>
+  <div class="container hero-inner">
+    <div class="hero-copy reveal">
+      <p class="eyebrow">Whitefish &amp; the Flathead Valley</p>
+      <h1>Rock-solid WiFi, wiring and security for mountain homes.</h1>
+      <p class="lede">We design and install residential networks, whole-home WiFi, security cameras and smart home systems — built cleanly, documented properly, and tuned for the way your family actually uses the house.</p>
       <div class="hero-actions">
-        <a href="#portfolio" class="btn btn-primary">View Our Work</a>
-        <a href="#contact" class="btn btn-outline">Start a Project</a>
+        <a href="#contact" class="btn">Schedule a Site Walk</a>
+        <a href="#services" class="btn btn-ghost">See Services</a>
       </div>
+      <ul class="hero-points">
+        <li>Whole-home coverage, decks and shops included</li>
+        <li>Clean, labeled, documented installs</li>
+        <li>Local support after the install</li>
+      </ul>
     </div>
-  </div>
-  <div class="hero-scroll" aria-hidden="true">
-    <span>Scroll</span>
-    <span class="line"></span>
+    <div class="hero-art reveal" aria-hidden="true">
+      <svg viewBox="0 0 480 420" class="house-svg">
+        <defs>
+          <linearGradient id="mtn" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#3a5568"/>
+            <stop offset="1" stop-color="#1c2a36"/>
+          </linearGradient>
+          <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#7cc4e4" stop-opacity=".35"/>
+            <stop offset="1" stop-color="#7cc4e4" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path d="M0 300 L90 180 L150 240 L240 110 L330 230 L390 170 L480 290 L480 420 L0 420Z" fill="url(#mtn)"/>
+        <path d="M240 110 L262 140 L248 136 L240 150 L230 134 L220 140Z" fill="#e9eef2" opacity=".85"/>
+        <!-- house -->
+        <g transform="translate(120 210)">
+          <path d="M0 90 L120 10 L240 90 Z" fill="#0f1a23" stroke="#7cc4e4" stroke-width="2"/>
+          <rect x="20" y="88" width="200" height="110" fill="#14222d" stroke="#7cc4e4" stroke-width="2"/>
+          <rect x="45" y="112" width="44" height="40" rx="2" fill="#f2b45a" opacity=".9"/>
+          <rect x="151" y="112" width="44" height="40" rx="2" fill="#f2b45a" opacity=".9"/>
+          <rect x="104" y="140" width="32" height="58" fill="#24384a"/>
+          <!-- camera -->
+          <g transform="translate(206 96)">
+            <rect x="0" y="0" width="22" height="10" rx="3" fill="#e9eef2"/>
+            <circle cx="17" cy="5" r="3" fill="#1c2a36"/>
+            <circle class="cam-led" cx="5" cy="5" r="1.6" fill="#ff5d5d"/>
+          </g>
+          <!-- router -->
+          <rect x="108" y="58" width="24" height="8" rx="2" fill="#7cc4e4"/>
+        </g>
+        <!-- wifi waves -->
+        <g class="waves" fill="none" stroke="#7cc4e4" stroke-linecap="round" stroke-width="3">
+          <path d="M210 252 a40 40 0 0 1 60 0"/>
+          <path d="M190 232 a70 70 0 0 1 100 0"/>
+          <path d="M170 212 a100 100 0 0 1 140 0"/>
+        </g>
+        <!-- network nodes -->
+        <g class="nodes" fill="#7cc4e4">
+          <circle cx="60" cy="360" r="5"/><circle cx="420" cy="350" r="5"/><circle cx="440" cy="250" r="4"/>
+        </g>
+        <g stroke="#7cc4e4" stroke-opacity=".4" stroke-dasharray="4 6" stroke-width="2">
+          <line x1="60" y1="360" x2="140" y2="400"/><line x1="420" y1="350" x2="360" y2="400"/><line x1="440" y1="250" x2="360" y2="300"/>
+        </g>
+      </svg>
+    </div>
   </div>
 </section>
 
-<!-- ==================== INTRO / PHILOSOPHY ==================== -->
-<section class="intro" id="approach">
+<!-- APPROACH -->
+<section class="approach">
   <div class="container">
-    <div class="intro-grid">
-      <div class="intro-copy reveal">
-        <span class="eyebrow">Our Approach</span>
-        <h2>Decks designed for the mountains they sit in.</h2>
-        <p>A deck in the Flathead Valley has to do more than look good on a summer afternoon. It has to shed six feet of snow load, hold up to freeze-thaw cycles, and still feel like the natural extension of the house it's attached to — whether that's a modern timber-frame above Whitefish Lake or a ridge-top home looking out at Big Mountain.</p>
-        <p>We design and build every project in-house, from the first sketch to the final board — pairing local materials like reclaimed timber, natural stone, and blackened steel with the kind of engineering that holds up to a real Montana winter.</p>
-        <div style="margin-top:2rem;">
-          <a href="#portfolio" class="btn btn-dark">See the Portfolio</a>
-        </div>
-      </div>
-      <div class="intro-media reveal">
-        <div class="frame" aria-hidden="true"></div>
-        <img src="https://images.unsplash.com/photo-1634485131665-92821bac9ddc?w=1200&q=80&auto=format&fit=crop"
-             alt="Mountain lake surrounded by forest and peaks in the Flathead Valley, Montana">
-      </div>
+    <div class="section-head reveal">
+      <p class="eyebrow">Our Approach</p>
+      <h2>Big houses, thick walls, long driveways — we plan for all of it.</h2>
+      <p>Mountain homes are hard on WiFi: log and stone walls, multiple levels, detached garages and shops, and outdoor spaces you actually want to use. We start with a site walk, design the system around your home, and install it like it's going to be there for a decade.</p>
     </div>
-
-    <div class="feature-row reveal">
-      <div class="feature-card">
-        <span class="num">01</span>
-        <h3>Engineered for Snow Load</h3>
-        <p>Every structure is designed to Montana's real winter conditions, not just code minimums.</p>
-      </div>
-      <div class="feature-card">
-        <span class="num">02</span>
-        <h3>Locally Sourced Materials</h3>
-        <p>Reclaimed timber, native stone, and blackened steel sourced from the region where possible.</p>
-      </div>
-      <div class="feature-card">
-        <span class="num">03</span>
-        <h3>Design-Build, One Team</h3>
-        <p>The people who design your deck are the same people who build it — no handoffs, no surprises.</p>
-      </div>
+    <div class="features">
+      <article class="feature reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 9a13 13 0 0 1 18 0M6 12.5a8.5 8.5 0 0 1 12 0M9 16a4 4 0 0 1 6 0"/><circle cx="12" cy="19" r="1.2"/></svg></div>
+        <h3>Designed, not guessed</h3>
+        <p>Access points and cameras are placed based on your floor plan and how you live, not on where an outlet happens to be.</p>
+      </article>
+      <article class="feature reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="1"/><rect x="3" y="14" width="18" height="6" rx="1"/><path d="M7 7h.01M7 17h.01M11 7h6M11 17h6"/></svg></div>
+        <h3>Wired where it counts</h3>
+        <p>Hard-wired backhaul, a tidy network cabinet, and labeled cable runs — so things stay fast and future upgrades are easy.</p>
+      </article>
+      <article class="feature reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>Yours, and documented</h3>
+        <p>You own your equipment and your passwords. Every install ends with a walkthrough and a written map of your system.</p>
+      </article>
     </div>
   </div>
 </section>
 
-<!-- ==================== GALLERY ==================== -->
-<section class="gallery" id="portfolio">
-  <div class="container">
-    <div class="section-head on-dark reveal">
-      <span class="eyebrow">Portfolio</span>
-      <h2>The caliber of work we build to.</h2>
-      <p>A look at the style, materials, and craftsmanship every John Real Design and Build project delivers — from mountain-view decks to fully outfitted outdoor kitchens and covered living spaces.</p>
-    </div>
-
-    <div class="filter-bar reveal">
-      <button class="filter-btn is-active" data-filter="all">All Work</button>
-      <button class="filter-btn" data-filter="mountain">Mountain &amp; Lake Views</button>
-      <button class="filter-btn" data-filter="kitchen">Outdoor Kitchens</button>
-      <button class="filter-btn" data-filter="hottub">Hot Tub &amp; Spa</button>
-      <button class="filter-btn" data-filter="covered">Covered Living</button>
-    </div>
-
-    <div class="gallery-grid reveal">
-
-      <div class="gallery-item tall" data-category="mountain" data-tag="Mountain View Deck" data-title="Whitefish Ridge — Multi-Level Mountain Deck">
-        <img src="https://images.unsplash.com/photo-1666032865165-073d5473bf44?w=1000&q=80&auto=format&fit=crop"
-             data-full="https://images.unsplash.com/photo-1666032865165-073d5473bf44?w=1800&q=85&auto=format&fit=crop"
-             alt="Wooden deck with a sweeping mountain view in the background">
-        <div class="overlay"><div><span class="tag">Mountain View</span><h3>Whitefish Ridge Deck</h3></div></div>
-      </div>
-
-      <div class="gallery-item wide" data-category="covered" data-tag="Covered Living" data-title="Modern Covered Porch at Dusk">
-        <img src="https://plus.unsplash.com/premium_photo-1757976211033-cf080451b6d9?w=1600&q=80&auto=format&fit=crop"
-             data-full="https://plus.unsplash.com/premium_photo-1757976211033-cf080451b6d9?w=2000&q=85&auto=format&fit=crop"
-             alt="Modern mountain home with a covered porch glowing at dusk">
-        <div class="overlay"><div><span class="tag">Covered Living</span><h3>Evening Porch &amp; Timber Overhang</h3></div></div>
-      </div>
-
-      <div class="gallery-item wide" data-category="kitchen covered" data-tag="Outdoor Kitchen" data-title="Fireside Pergola &amp; Outdoor Kitchen">
-        <img src="https://images.unsplash.com/photo-1755816764831-2803235f0099?w=1600&q=80&auto=format&fit=crop"
-             data-full="https://images.unsplash.com/photo-1755816764831-2803235f0099?w=2000&q=85&auto=format&fit=crop"
-             alt="Outdoor kitchen and fireplace under a modern pergola">
-        <div class="overlay"><div><span class="tag">Outdoor Kitchen</span><h3>Fireside Pergola Kitchen</h3></div></div>
-      </div>
-
-      <div class="gallery-item tall" data-category="hottub" data-tag="Hot Tub &amp; Spa" data-title="Timber-Framed Hot Tub Retreat">
-        <img src="https://images.unsplash.com/photo-1647481259677-6c7fd7c0b00c?w=1000&q=80&auto=format&fit=crop"
-             data-full="https://images.unsplash.com/photo-1647481259677-6c7fd7c0b00c?w=1800&q=85&auto=format&fit=crop"
-             alt="Hot tub built into a wooden cabin deck">
-        <div class="overlay"><div><span class="tag">Hot Tub &amp; Spa</span><h3>Timber Hot Tub Retreat</h3></div></div>
-      </div>
-
-      <div class="gallery-item tall" data-category="covered" data-tag="Covered Living" data-title="Wraparound Covered Porch">
-        <img src="https://plus.unsplash.com/premium_photo-1689609950069-2961f80b1e70?w=1000&q=80&auto=format&fit=crop"
-             data-full="https://plus.unsplash.com/premium_photo-1689609950069-2961f80b1e70?w=1800&q=85&auto=format&fit=crop"
-             alt="House with a wraparound covered porch">
-        <div class="overlay"><div><span class="tag">Covered Living</span><h3>Wraparound Porch</h3></div></div>
-      </div>
-
-      <div class="gallery-item wide" data-category="mountain covered" data-tag="Fire Feature" data-title="Lakeside Fire Feature &amp; Gathering Deck">
-        <img src="https://images.unsplash.com/photo-1661211143982-4669e3d86e33?w=1600&q=80&auto=format&fit=crop"
-             data-full="https://images.unsplash.com/photo-1661211143982-4669e3d86e33?w=2000&q=85&auto=format&fit=crop"
-             alt="Fire pit on a deck beside a lake with mountains in the background">
-        <div class="overlay"><div><span class="tag">Fire Feature</span><h3>Lakeside Fire Feature Deck</h3></div></div>
-      </div>
-
-      <div class="gallery-item tall" data-category="mountain" data-tag="Mountain View" data-title="Elevated Multi-Level Deck">
-        <img src="https://images.unsplash.com/photo-1687671582187-d02e850494bc?w=1000&q=80&auto=format&fit=crop"
-             data-full="https://images.unsplash.com/photo-1687671582187-d02e850494bc?w=1800&q=85&auto=format&fit=crop"
-             alt="Aerial view of a multi-level wooden deck">
-        <div class="overlay"><div><span class="tag">Mountain View</span><h3>Elevated Multi-Level Deck</h3></div></div>
-      </div>
-
-      <div class="gallery-item tall" data-category="mountain" data-tag="Lake View" data-title="Flathead Lake — Waterfront Deck &amp; Dock">
-        <img src="https://images.unsplash.com/photo-1665326991476-fefe7393643c?w=1000&q=80&auto=format&fit=crop"
-             data-full="https://images.unsplash.com/photo-1665326991476-fefe7393643c?w=1800&q=85&auto=format&fit=crop"
-             alt="Wooden dock and deck on a Montana lake">
-        <div class="overlay"><div><span class="tag">Lake View</span><h3>Waterfront Deck &amp; Dock</h3></div></div>
-      </div>
-
-    </div>
-
-    <p class="gallery-note reveal">Portfolio images shown are representative of the style, materials, and quality we build to. Project-specific photography is added as each build is completed.</p>
-  </div>
-</section>
-
-<!-- Lightbox -->
-<div class="lightbox">
-  <button class="lightbox-close" aria-label="Close">&times;</button>
-  <button class="lightbox-nav lightbox-prev" aria-label="Previous image">&#8249;</button>
-  <button class="lightbox-nav lightbox-next" aria-label="Next image">&#8250;</button>
-  <figure>
-    <img src="" alt="">
-    <figcaption><span class="tag"></span><span class="title"></span></figcaption>
-  </figure>
-</div>
-
-<!-- ==================== SERVICES ==================== -->
+<!-- SERVICES -->
 <section class="services" id="services">
   <div class="container">
     <div class="section-head reveal">
-      <span class="eyebrow">Services</span>
-      <h2>Every element of high-end outdoor living, under one roof.</h2>
-      <p>From the framing up, we design and build every part of the outdoor space — so materials, sightlines, and structure all work together.</p>
+      <p class="eyebrow">Services</p>
+      <h2>Everything your home runs on, installed right.</h2>
     </div>
-
-    <div class="services-grid">
-      <div class="service-card reveal">
-        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/></svg></div>
-        <h3>Custom Decks &amp; Elevated Platforms</h3>
-        <p>Multi-level decks engineered for slope, snow load, and sweeping mountain or lake views.</p>
-      </div>
-      <div class="service-card reveal">
-        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16"/><path d="M6 11V7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4"/><path d="M4 11v8h16v-8"/><circle cx="9" cy="15" r="1"/><circle cx="15" cy="15" r="1"/></svg></div>
-        <h3>Outdoor Kitchens &amp; Bars</h3>
-        <p>Built-in grills, pizza ovens, and bar seating designed for entertaining through every season.</p>
-      </div>
-      <div class="service-card reveal">
-        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18c1.5-2 2.5-2 4 0s2.5 2 4 0 2.5-2 4 0 2.5 2 4 0"/><rect x="5" y="4" width="14" height="10" rx="2"/></svg></div>
-        <h3>Hot Tub &amp; Spa Surrounds</h3>
-        <p>Fully integrated spa decks with privacy screening, lighting, and built-in seating.</p>
-      </div>
-      <div class="service-card reveal">
-        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg></div>
-        <h3>Covered Living Pavilions</h3>
-        <p>Timber-frame pergolas and covered pavilions that extend the season on both ends.</p>
-      </div>
-      <div class="service-card reveal">
-        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="M12 18v4"/><path d="M4.9 4.9l2.8 2.8"/><path d="M16.3 16.3l2.8 2.8"/><path d="M2 12h4"/><path d="M18 12h4"/><path d="M4.9 19.1l2.8-2.8"/><path d="M16.3 7.7l2.8-2.8"/></svg></div>
-        <h3>Fire Features</h3>
-        <p>Built-in fire pits and fireplaces designed as the anchor of the outdoor space.</p>
-      </div>
-      <div class="service-card reveal">
-        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V9l8-6 8 6v12"/><path d="M4 21h16"/><path d="M9 21v-5a3 3 0 0 1 6 0v5"/></svg></div>
-        <h3>Railing &amp; Lighting Design</h3>
-        <p>Cable, steel, and glass railing paired with low-voltage lighting that keeps the view open.</p>
-      </div>
+    <div class="cards">
+      <article class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 9a13 13 0 0 1 18 0M6 12.5a8.5 8.5 0 0 1 12 0M9 16a4 4 0 0 1 6 0"/><circle cx="12" cy="19" r="1.2"/></svg></div>
+        <h3>Whole-Home WiFi</h3>
+        <p>Professionally placed access points with seamless roaming from the basement to the deck to the shop. No more dead zones or "go stand by the router."</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 7h8M8 11h8M8 15h5"/></svg></div>
+        <h3>Structured Wiring &amp; Network Racks</h3>
+        <p>Cat6 and fiber runs, network cabinets, patch panels and battery backup — ideal for new construction, remodels and retrofits.</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="13" height="8" rx="2"/><path d="M16 10l5-2v6l-5-2M7 15v4h6"/></svg></div>
+        <h3>Security Cameras</h3>
+        <p>High-resolution cameras covering entries, driveways and outbuildings, recording locally with secure remote viewing from your phone — no required monthly cloud fees.</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><circle cx="12" cy="11" r="2"/><path d="M12 13v3"/></svg></div>
+        <h3>Security &amp; Access Systems</h3>
+        <p>Video doorbells, smart locks, gate and garage control, and sensors — tied together so you can see and manage the property from anywhere.</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></div>
+        <h3>Smart Home &amp; Media</h3>
+        <p>Lighting, thermostats, shades, TV mounting and whole-home audio — set up on a reliable network so it actually works every time.</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <h3>Support &amp; Remote Care</h3>
+        <p>Ongoing help when you need it, plus optional remote monitoring for second homes and short-term rentals while you're away.</p>
+      </article>
     </div>
   </div>
 </section>
 
-<!-- ==================== PROCESS ==================== -->
+<!-- PROJECTS -->
+<section class="projects" id="projects">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Typical Projects</p>
+      <h2>The kinds of homes we're built for.</h2>
+    </div>
+    <div class="project-grid">
+      <article class="project reveal">
+        <span class="tag">New Construction</span>
+        <h3>Pre-wire with your builder</h3>
+        <p>We work alongside your builder or GC before drywall to run cable, plan access point and camera locations, and set the network cabinet — the cleanest result at the lowest cost.</p>
+      </article>
+      <article class="project reveal">
+        <span class="tag">Existing Home</span>
+        <h3>Fix the WiFi for good</h3>
+        <p>For homes fighting dead zones and dropouts, we assess coverage, replace consumer gear with a properly designed system, and wire backhaul wherever we can.</p>
+      </article>
+      <article class="project reveal">
+        <span class="tag">Second Home &amp; Rentals</span>
+        <h3>Watch it from anywhere</h3>
+        <p>Cameras, smart locks, thermostat control and leak or temperature alerts for homes that sit empty part of the year or host guests.</p>
+      </article>
+      <article class="project reveal">
+        <span class="tag">Acreage &amp; Outbuildings</span>
+        <h3>Reach the shop and the barn</h3>
+        <p>Point-to-point wireless links and buried fiber to extend fast, reliable internet and camera coverage to detached garages, shops and guest cabins.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
 <section class="process" id="process">
   <div class="container">
-    <div class="section-head on-dark reveal">
-      <span class="eyebrow">Process</span>
-      <h2>From first sketch to final board.</h2>
+    <div class="section-head reveal">
+      <p class="eyebrow">How It Works</p>
+      <h2>A simple, five-step process.</h2>
     </div>
-
-    <div class="process-list">
-      <div class="process-step reveal">
-        <span class="step-num">01</span>
-        <h3>Site Walk &amp; Consultation</h3>
-        <p>We walk the property, talk through how you'll use the space, and take in the sightlines.</p>
-      </div>
-      <div class="process-step reveal">
-        <span class="step-num">02</span>
-        <h3>Design &amp; Materials</h3>
-        <p>Layout, materials, and finishes are developed together — sized to the views and the architecture.</p>
-      </div>
-      <div class="process-step reveal">
-        <span class="step-num">03</span>
-        <h3>Engineering &amp; Permitting</h3>
-        <p>Structural drawings and local permitting are handled in-house before a single post goes in.</p>
-      </div>
-      <div class="process-step reveal">
-        <span class="step-num">04</span>
-        <h3>Build</h3>
-        <p>Our crew builds the project start to finish, with regular updates as work progresses.</p>
-      </div>
-      <div class="process-step reveal">
-        <span class="step-num">05</span>
-        <h3>Final Walkthrough</h3>
-        <p>A final walkthrough to check every detail before the space is officially yours.</p>
-      </div>
-    </div>
+    <ol class="steps">
+      <li class="reveal"><span class="num">01</span><h3>Consult</h3><p>A quick call to understand your home, your internet service and what's not working.</p></li>
+      <li class="reveal"><span class="num">02</span><h3>Site Walk</h3><p>We visit the property to check construction, coverage needs and cable paths.</p></li>
+      <li class="reveal"><span class="num">03</span><h3>Design &amp; Proposal</h3><p>A clear plan with equipment, placement and a fixed quote — no surprises.</p></li>
+      <li class="reveal"><span class="num">04</span><h3>Install</h3><p>Clean, careful installation, then testing in every room and outdoor space.</p></li>
+      <li class="reveal"><span class="num">05</span><h3>Handoff &amp; Support</h3><p>A walkthrough, documentation of your system, and support when you need it.</p></li>
+    </ol>
   </div>
 </section>
 
-<!-- ==================== SERVICE AREA ==================== -->
+<!-- SERVICE AREA -->
 <section class="area" id="area">
-  <div class="area-media">
-    <img src="https://images.unsplash.com/photo-1634485131665-92821bac9ddc?w=1800&q=80&auto=format&fit=crop"
-         alt="Mountain lake in the Flathead Valley, Montana">
+  <div class="container area-inner">
+    <div class="reveal">
+      <p class="eyebrow">Service Area</p>
+      <h2>Based in Whitefish. Serving the Flathead Valley.</h2>
+      <p>From lakefront homes to mountain properties at the end of a gravel road, we install and support systems throughout Northwest Montana.</p>
+    </div>
+    <ul class="towns reveal">
+      <li>Whitefish</li><li>Kalispell</li><li>Columbia Falls</li><li>Bigfork</li>
+      <li>Lakeside</li><li>Somers</li><li>Polson</li><li>Eureka</li>
+    </ul>
   </div>
-  <div class="container">
-    <div class="area-content">
-      <div class="reveal">
-        <span class="eyebrow">Service Area</span>
-        <h2 style="font-size:clamp(1.9rem,3vw,2.6rem);margin-top:0.8rem;">Building throughout the Flathead Valley.</h2>
-        <p style="margin-top:1rem;color:rgba(245,241,234,0.8);max-width:46ch;">Based in Whitefish, we take on a limited number of projects each year across the valley's mountain and lakefront communities.</p>
-        <ul class="area-towns">
-          <li>Whitefish</li>
-          <li>Whitefish Lake</li>
-          <li>Big Mountain</li>
-          <li>Columbia Falls</li>
-          <li>Kalispell</li>
-          <li>Bigfork</li>
-          <li>Flathead Lake</li>
-          <li>Lakeside</li>
-        </ul>
-      </div>
-      <div class="area-card reveal">
-        <h3>Currently scheduling for the upcoming build season.</h3>
-        <p>Projects are booked several months out, especially for builds that need to close in before the snow flies. Reach out early to lock in a spot on the schedule.</p>
-        <div style="margin-top:1.6rem;">
-          <a href="#contact" class="btn btn-primary">Start a Project</a>
-        </div>
-      </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="container narrow">
+    <div class="section-head reveal">
+      <p class="eyebrow">FAQ</p>
+      <h2>Common questions.</h2>
+    </div>
+    <div class="faq-list">
+      <details class="reveal">
+        <summary>Do you provide internet service?</summary>
+        <p>No — we're not an internet provider. We work with whatever service you have (fiber, cable, fixed wireless or satellite) and build the network inside and around your home so you get the most out of it.</p>
+      </details>
+      <details class="reveal">
+        <summary>Can you improve WiFi without running new cables?</summary>
+        <p>Often, yes. A properly designed wireless system makes a big difference on its own. Where we can add wired connections to access points, performance and reliability improve even more — we'll show you the options during the site walk.</p>
+      </details>
+      <details class="reveal">
+        <summary>Do security cameras require a monthly subscription?</summary>
+        <p>Not with the systems we typically install. Video records to a local recorder in your home, and you can view it securely from your phone. Optional cloud backup is available if you want it.</p>
+      </details>
+      <details class="reveal">
+        <summary>Do I own the equipment and passwords?</summary>
+        <p>Yes. Everything we install is yours, and you get the admin credentials and a written summary of your system at handoff.</p>
+      </details>
+      <details class="reveal">
+        <summary>Do you work with builders and contractors?</summary>
+        <p>Yes. We're happy to coordinate with your builder, electrician or designer on new construction and remodels, ideally before drywall goes up.</p>
+      </details>
     </div>
   </div>
 </section>
 
-<!-- ==================== CONTACT ==================== -->
+<!-- CONTACT -->
 <section class="contact" id="contact">
-  <div class="container">
-    <div class="contact-grid">
-      <div class="contact-info reveal">
-        <span class="eyebrow">Contact</span>
-        <h2>Let's talk about your outdoor space.</h2>
-        <p>Tell us a bit about your property and what you have in mind. We'll follow up to schedule a site walk.</p>
-
-        <div class="contact-details">
-          <div class="item">
-            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2z"/></svg></div>
-            <div>
-              <span class="label">Phone</span>
-              <div class="value">(406) 555-0148</div>
-            </div>
-          </div>
-          <div class="item">
-            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M22 6l-10 7L2 6"/></svg></div>
-            <div>
-              <span class="label">Email</span>
-              <div class="value">hello@johnreal.com</div>
-            </div>
-          </div>
-          <div class="item">
-            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 6-9 12-9 12S3 16 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
-            <div>
-              <span class="label">Based In</span>
-              <div class="value">Whitefish, Montana</div>
-            </div>
-          </div>
-        </div>
-
-        <p class="contact-note">This is a demo site — the form below is front-end only and isn't wired up to send messages yet. Connect it to a form service (Formspree, Netlify Forms, etc.) before launch.</p>
-      </div>
-
-      <div class="contact-form reveal">
-        <form action="#" method="post" novalidate>
-          <div class="form-row">
-            <div class="form-field">
-              <label for="name">Full Name</label>
-              <input type="text" id="name" name="name" placeholder="Jane Smith" required>
-            </div>
-            <div class="form-field">
-              <label for="phone">Phone</label>
-              <input type="tel" id="phone" name="phone" placeholder="(406) 555-0100">
-            </div>
-          </div>
-          <div class="form-row">
-            <div class="form-field">
-              <label for="email">Email</label>
-              <input type="email" id="email" name="email" placeholder="jane@email.com" required>
-            </div>
-            <div class="form-field">
-              <label for="location">Property Location</label>
-              <input type="text" id="location" name="location" placeholder="Whitefish, MT">
-            </div>
-          </div>
-          <div class="form-field">
-            <label for="project-type">Project Type</label>
-            <select id="project-type" name="project-type">
-              <option>Custom Deck</option>
-              <option>Outdoor Kitchen</option>
-              <option>Hot Tub / Spa Surround</option>
-              <option>Covered Living Space</option>
-              <option>Full Outdoor Renovation</option>
-              <option>Not Sure Yet</option>
-            </select>
-          </div>
-          <div class="form-field">
-            <label for="message">Tell Us About Your Project</label>
-            <textarea id="message" name="message" placeholder="Property size, timeline, views, ideas you have in mind..."></textarea>
-          </div>
-          <div class="form-foot">
-            <button type="submit" class="btn btn-dark">Send Inquiry</button>
-            <span class="fine-print">We typically reply within 2 business days.</span>
-          </div>
-          <div class="form-success" role="status">Thanks — this demo form isn't connected to email yet, but this is exactly how a visitor's inquiry would be confirmed.</div>
-        </form>
-      </div>
+  <div class="container contact-inner">
+    <div class="contact-copy reveal">
+      <p class="eyebrow">Get in Touch</p>
+      <h2>Let's get your home connected.</h2>
+      <p>Tell us a bit about your home and what you'd like to fix or add. We'll follow up to set up a time to talk.</p>
+      <ul class="contact-list">
+        <li><span>Phone</span><a href="tel:+14065550148">(406) 555-0148</a></li>
+        <li><span>Email</span><a href="mailto:hello@johnreal.com">hello@johnreal.com</a></li>
+        <li><span>Based in</span>Whitefish, Montana</li>
+      </ul>
     </div>
+    <form class="contact-form reveal" id="contact-form" novalidate>
+      <div class="row">
+        <label>Name<input type="text" name="name" required autocomplete="name"></label>
+        <label>Phone<input type="tel" name="phone" autocomplete="tel"></label>
+      </div>
+      <label>Email<input type="email" name="email" required autocomplete="email"></label>
+      <label>Town<input type="text" name="town" placeholder="e.g. Whitefish"></label>
+      <fieldset>
+        <legend>Interested in</legend>
+        <div class="checks">
+          <label><input type="checkbox" name="interest" value="wifi"> WiFi</label>
+          <label><input type="checkbox" name="interest" value="wiring"> Wiring / rack</label>
+          <label><input type="checkbox" name="interest" value="cameras"> Cameras</label>
+          <label><input type="checkbox" name="interest" value="security"> Security / access</label>
+          <label><input type="checkbox" name="interest" value="smart"> Smart home</label>
+          <label><input type="checkbox" name="interest" value="support"> Support</label>
+        </div>
+      </fieldset>
+      <label>Tell us about your project<textarea name="message" rows="4"></textarea></label>
+      <button type="submit" class="btn btn-full">Send Request</button>
+      <p class="form-status" role="status" aria-live="polite"></p>
+    </form>
   </div>
 </section>
 
-<!-- ==================== FOOTER ==================== -->
+</main>
+
 <footer class="site-footer">
-  <div class="container">
-    <div class="footer-top">
-      <div class="footer-brand">
-        <img src="assets/img/logo-light.svg" alt="John Real Design and Build" style="height:40px;width:auto;">
-        <p>Custom deck design and construction for mountain and lakefront homes in Whitefish, Montana and the greater Flathead Valley.</p>
-      </div>
-      <div class="footer-col">
-        <h4>Explore</h4>
-        <ul>
-          <li><a href="#portfolio">Portfolio</a></li>
-          <li><a href="#services">Services</a></li>
-          <li><a href="#process">Process</a></li>
-          <li><a href="#area">Service Area</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Contact</h4>
-        <ul>
-          <li><a href="tel:4065550148">(406) 555-0148</a></li>
-          <li><a href="mailto:hello@johnreal.com">hello@johnreal.com</a></li>
-          <li>Whitefish, Montana</li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>&copy; <span data-year>2026</span> John Real Design and Build. All rights reserved.</span>
-      <div class="footer-social">
-        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
-        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
-        <a href="#" aria-label="Houzz"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M6 3v18l7-3V9l5 2v10l-12-4"/></svg></a>
-      </div>
-    </div>
+  <div class="container footer-inner">
+    <img src="assets/logo-light.svg" alt="John Real Home Tech" width="190" height="40">
+    <p>Residential networks, WiFi, security cameras and smart home systems in Whitefish and the Flathead Valley.</p>
+    <p class="copy">&copy; <span id="year"></span> John Real Home Tech &middot; johnreal.com</p>
   </div>
 </footer>
 
-<script src="assets/js/main.js"></script>
+<script src="script.js"></script>
 </body>
 </html>
