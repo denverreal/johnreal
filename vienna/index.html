@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vienna Walking Tour</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, imperial, a guide at your shoulder
+   IDEA: a folded city map from a Ringstrasse kiosk, patina green and Austrian red
+   PICTURE: hand-drawn Innere Stadt map — the Ring, the canal, the route, numbered pins, your dot
+   COLOUR and TYPE: copper-patina green, Schönbrunn yellow, red accent; Josefin Sans + Inter
+   LAYOUT: map on top, fixed player at bottom, stops list with transcripts below */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f1e3,#10201c);--paper:light-dark(#efe6cc,#162b26);--ink:light-dark(#18211e,#eef0e8);
+--mute:light-dark(#5b6560,#a6b3ad);--green:light-dark(#1f5c4f,#5fb39c);--deep:#173f37;--yellow:#e9b730;
+--red:#c8102e;--ring:light-dark(#fffaf0,#24423b);--water:light-dark(#9cc7d6,#2c5f73);--park:light-dark(#c9dcae,#25503f);
+--line:light-dark(#d8ccab,#2d4740);--card:light-dark(#fffdf6,#152824)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:150px}
+h1,h2,h3{font-family:"Josefin Sans",system-ui,sans-serif;margin:0;text-wrap:balance}
+header{background:var(--deep);color:#f6f1e3;padding:18px max(5vw,16px) 16px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end;justify-content:space-between}
+header h1{font-size:clamp(28px,6vw,44px);line-height:1.05;font-weight:700}
+header p{margin:4px 0 0;color:#cfe0d8;font-size:15px}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:13px;background:rgba(255,255,255,.1);padding:7px 12px;border-radius:99px;color:#f6f1e3}
+.chip i{width:9px;height:9px;border-radius:50%;background:#999;display:block}
+.chip.on i{background:#4ade80;box-shadow:0 0 0 4px rgba(74,222,128,.25)}.chip.off i{background:var(--yellow)}
+.mapwrap{position:relative;height:min(58vh,560px);min-height:340px;background:var(--paper);border-bottom:1px solid var(--line);touch-action:none;overflow:hidden}
+#map{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+.zoom{position:absolute;right:12px;top:12px;display:grid;gap:6px}
+.zoom button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
+.legend{position:absolute;left:12px;bottom:12px;font-size:13px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px;color:var(--mute)}
+.band{padding:clamp(22px,4vw,48px) max(5vw,16px);max-width:900px;margin:0 auto}
+.start{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:22px}
+.btn{min-height:48px;padding:0 20px;border-radius:12px;border:0;font:600 16px Inter,sans-serif;cursor:pointer;background:var(--red);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.note{font-size:14px;color:var(--mute);margin:0}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.stop{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 14px;align-items:center}
+.num{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:700 18px "Josefin Sans",sans-serif;border:2px solid var(--green);color:var(--green)}
+.stop.done .num{background:var(--green);color:var(--card)}
+.stop.now{border-color:var(--red);box-shadow:0 0 0 2px color-mix(in srgb,var(--red) 25%,transparent)}
+.stop.now .num{background:var(--red);border-color:var(--red);color:#fff}
+.stop h3{font-size:19px;line-height:1.2}
+.meta{font-size:13px;color:var(--mute);white-space:nowrap}
+.play{width:48px;height:48px;border-radius:50%;border:0;background:var(--deep);color:#fff;cursor:pointer;display:grid;place-items:center}
+.stop details{grid-column:1/-1;margin-top:6px}
+.stop summary{font-size:14px;color:var(--green);cursor:pointer;min-height:32px;display:flex;align-items:center}
+.stop details p{margin:6px 0 4px;font-size:16px;max-width:66ch}
+.dir{font-size:14px;color:var(--green);font-weight:600}
+.player{position:fixed;left:0;right:0;bottom:0;background:var(--deep);color:#f6f1e3;padding:12px max(4vw,14px) calc(12px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.25);z-index:5}
+.prow{display:flex;align-items:center;gap:12px;max-width:900px;margin:0 auto}
+.ptxt{flex:1}.ptxt b{display:block;font:600 17px "Josefin Sans",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ptxt span{font-size:13px;color:#cfe0d8}
+.pbtn{width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:#f6f1e3;cursor:pointer;display:grid;place-items:center;flex:none}
+.pbtn.big{width:56px;height:56px;background:var(--yellow);color:#173f37}
+.bar{height:6px;background:rgba(255,255,255,.18);border-radius:3px;margin:10px auto 0;max-width:900px;cursor:pointer;position:relative}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--yellow);border-radius:3px;width:0}
+.next{max-width:900px;margin:8px auto 0;font-size:14px;color:#cfe0d8;display:none}
+.next a{color:var(--yellow);font-weight:600}
+.pin{cursor:pointer}
+@keyframes pulse{0%{r:9;opacity:.6}100%{r:26;opacity:0}}
+.pulse{animation:pulse 1.8s ease-out infinite}
+@media(prefers-reduced-motion:reduce){.pulse{animation:none}}
+footer{font-size:13px;color:var(--mute);padding:0 max(5vw,16px) 30px;max-width:900px;margin:0 auto}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Vienna, on foot</h1><p>Innere Stadt audio walk · 12 stops · about 2.5 km · ~2 hours</p></div>
+  <span class="chip" id="gps"><i></i><span>Location: starting…</span></span>
+</header>
+<div class="mapwrap"><svg id="map" role="img" aria-label="Map of the walking route through central Vienna"></svg>
+  <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zme" aria-label="Show my location" title="Show my location" style="font-size:20px;color:#3b82f6">◎</button></div>
+  <div class="legend">Tap a pin to play · ◎ shows you</div></div>
+<section class="band">
+  <div class="start"><button class="btn" id="startBtn">Start tour</button><button class="btn ghost" id="resetBtn">Reset progress</button>
+  <p class="note" id="hint">Stops play automatically as you arrive (within ~40 m). If your browser won't share location, just tap ▶ at each stop.</p></div>
+  <ol id="list"></ol>
+</section>
+<footer>Narration voice is synthetic. Route lines show walking order, not exact streets — use the Directions link for turn-by-turn.</footer>
+<div class="player">
+  <div class="prow">
+    <button class="pbtn" id="prev" aria-label="Previous stop"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+    <button class="pbtn big" id="pp" aria-label="Play"><svg id="ppi" width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></button>
+    <button class="pbtn" id="next" aria-label="Next stop"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+    <div class="ptxt"><b id="ptitle">Welcome</b><span id="ptime">Tap Start tour</span></div>
+    <button class="pbtn" id="back15" aria-label="Back 15 seconds" style="font-size:13px;font-weight:600">−15</button>
+  </div>
+  <div class="bar" id="bar"><i id="fill"></i></div>
+  <div class="next" id="nextBox"></div>
+</div>
+<audio id="aud" preload="auto"></audio>
+<script>
+{
+const STOPS=[{"id": "intro", "name": "Welcome", "short": "Intro", "lat": null, "lon": null, "text": "Welcome to Vienna, and welcome to the Innere Stadt, the old inner city. For nearly two thousand years, people have lived on this patch of ground, from a Roman frontier camp called Vindobona, to the capital of the Habsburg empire, to the city you're standing in today. Over the next two and a half kilometres, we'll walk from the State Opera to one of the most famous coffee houses in the world, passing palaces, a cathedral, medieval lanes and quiet memorials along the way. Each stop plays on its own when you arrive, or you can tap it on the map. The whole walk takes about two hours at an easy pace, longer if you stop for cake, which, in Vienna, you absolutely should. Our first stop is the grand building on the Ring with the arched loggia: the Vienna State Opera. Let's begin.", "audio": "audio/00-intro.mp3", "dur": 52.0}, {"id": "oper", "name": "Vienna State Opera", "short": "Staatsoper", "lat": 48.20296, "lon": 16.36905, "text": "You're standing in front of the Vienna State Opera, the first great public building on the new Ringstrasse. When Emperor Franz Joseph tore down the old city walls in the eighteen fifties, this boulevard took their place, and the opera house was its showpiece. It opened in May eighteen sixty-nine with Mozart's Don Giovanni. Yet the Viennese mocked it at first, and the criticism was so harsh that neither of its two architects lived to see opening night. Later, Gustav Mahler ran the house for ten years and turned it into one of the finest stages in Europe. In March nineteen forty-five, a bombing raid set the building ablaze, and the auditorium burned out completely. Only the front, with its loggia and grand staircase, survived. It reopened in nineteen fifty-five with Beethoven's Fidelio, an opera about freedom, which was no accident. Today the house performs around three hundred evenings a year, and if you queue on the day, you can still hear world-class opera from the standing places for the price of a coffee. Now head a few steps north, toward the palace raised above the street on an old bastion.", "audio": "audio/01-oper.mp3", "dur": 74.6}, {"id": "albertina", "name": "Albertina", "short": "Albertina", "lat": 48.20436, "lon": 16.36823, "text": "Look up at the palace sitting on top of the old city wall. This is the Albertina, built on the Augustinian bastion, one of the few pieces of the fortifications that was never torn down. It's named after Duke Albert of Saxe-Teschen, son-in-law of Empress Maria Theresa, who collected drawings and prints with a passion. His collection grew into one of the largest in the world, around a million works on paper, including Albrecht Dürer's famous Young Hare, painted in fifteen-oh-two. It's so sensitive to light that it is only rarely put on display. The sharp, floating metal blade over the entrance is modern, added by the architect Hans Hollein in two thousand and eight, and Viennese opinion on it is still divided. Across the square, the stark stone figures form the Memorial against War and Fascism by Alfred Hrdlicka. Take a moment there before moving on. Next, walk along the Augustinerstrasse, beside the long wall of the Hofburg, until you reach a quiet, perfectly enclosed square with a statue of a man on horseback.", "audio": "audio/02-albertina.mp3", "dur": 69.9}, {"id": "josefsplatz", "name": "Josefsplatz", "short": "Josefsplatz", "lat": 48.20638, "lon": 16.36676, "text": "This is Josefsplatz, and many people think it is the most beautiful square in Vienna. The rider in the middle is Emperor Joseph the Second, Maria Theresa's reforming son, dressed as a Roman emperor. The long baroque wing behind him holds the State Hall of the Austrian National Library, finished in the seventeen twenties to designs by Johann Bernhard Fischer von Erlach and his son. Inside is a breathtaking hall of frescoes and leather-bound books, well worth a visit. Through the archways to your right are the stables and the Winter Riding School of the Spanish Riding School, where the white Lipizzaner horses have performed for centuries. And film lovers, look across the square at Palais Pallavicini, the building with the two great stone figures framing its door. In the classic film The Third Man, this was Harry Lime's house, where his supposed death sets the whole story in motion. Walk on through the passage to Michaelerplatz, where the palace's great green dome rises over the street.", "audio": "audio/03-josefsplatz.mp3", "dur": 63.2}, {"id": "michaeler", "name": "Michaelerplatz", "short": "Michaelerplatz", "lat": 48.20819, "lon": 16.36671, "text": "Welcome to Michaelerplatz, the front door of the Hofburg. For more than six hundred years, from the thirteenth century until nineteen eighteen, this sprawling palace was the seat of the Habsburgs, and today it houses the office of the Austrian President. The domed gateway in front of you, the Michaeler Gate, was planned in the eighteenth century but only completed in eighteen ninety-three. In the middle of the square, the open excavation shows Roman walls and medieval foundations, a reminder of just how many layers lie beneath your feet. Now turn around and look at the plain building with the green marble columns. That's the Looshaus by Adolf Loos, finished in nineteen eleven. Its bare upper façade, with no decoration around the windows, caused a scandal. The Viennese called it the house without eyebrows, and the story goes that the Emperor so disliked it that he avoided using this gate. From here, walk up the elegant Kohlmarkt. Halfway along you'll pass Demel, the former court confectioner. Then continue to the wide pedestrian street at the end, called the Graben.", "audio": "audio/04-michaeler.mp3", "dur": 71.6}, {"id": "graben", "name": "Graben & Plague Column", "short": "Graben", "lat": 48.20864, "lon": 16.3707, "text": "You're now on the Graben, which simply means the ditch. Long ago it really was one: the defensive moat of the Roman camp. It was filled in during the Middle Ages and became one of Vienna's grandest streets. The swirling baroque monument in front of you is the Plague Column. In sixteen seventy-nine, a terrible plague swept through Vienna and killed many thousands of people. Emperor Leopold the First vowed to build a memorial if the city was spared, and the finished column was unveiled in sixteen ninety-three. Look closely and you'll find Leopold himself, kneeling in prayer. Below him, a figure representing Faith casts the plague, shown as a withered old woman, down into the abyss. Above, clouds and angels spiral up to the Holy Trinity in gold. It's theatre in stone, and a very Viennese mix of grief, piety, and drama. Now continue east along the Graben. The great Gothic spire straight ahead marks our next stop: Saint Stephen's Cathedral.", "lp": "t", "audio": "audio/05-graben.mp3", "dur": 65.0}, {"id": "stephansdom", "name": "St. Stephen's Cathedral", "short": "Stephansdom", "lat": 48.20849, "lon": 16.37311, "text": "This is Saint Stephen's Cathedral, the Stephansdom, heart of the city. The Viennese affectionately call its soaring south tower the Steffl. Finished in fourteen thirty-three and about a hundred and thirty-six metres tall, it was for a long time among the tallest structures in Europe, and if you're up for it, you can climb its three hundred and forty-three steps. Now look at the roof. It's covered in about two hundred and thirty thousand glazed tiles, forming a double-headed eagle and the coats of arms of the city and the nation. In the final days of the Second World War, in April nineteen forty-five, fire swept through the roof, and the great bell called the Pummerin crashed to the ground. The whole country helped rebuild, and a new Pummerin, cast from the remains of the old one, now hangs in the north tower. It rings on special days, including New Year's Eve. Mozart was married here in seventeen eighty-two, and his funeral blessing took place here nine years later. Our next stop is his home. Walk around the back of the cathedral, to the narrow lane called Domgasse.", "audio": "audio/06-stephansdom.mp3", "dur": 73.4}, {"id": "mozart", "name": "Mozarthaus", "short": "Mozarthaus", "lat": 48.20766, "lon": 16.37528, "text": "Here in the Domgasse stands the Mozarthaus, at number five. Wolfgang Amadeus Mozart lived here from seventeen eighty-four to seventeen eighty-seven, and these were probably the happiest and most successful years of his life. It was the largest and most expensive of his many Vienna apartments, with room for his wife Constanze, their young son, and a steady stream of pupils and guests. Here he composed The Marriage of Figaro, along with piano concertos and string quartets. Joseph Haydn visited and famously told Mozart's father that his son was the greatest composer he knew. This is the only one of Mozart's Vienna homes that still stands, and today it's a museum. Mozart moved around a lot, often because he spent faster than he earned, but standing in this quiet lane you can imagine him hurrying home from the cathedral, music already in his head. From here, wind north through the old lanes, crossing Wollzeile, toward Fleischmarkt, the old meat market.", "audio": "audio/07-mozart.mp3", "dur": 65.8}, {"id": "fleischmarkt", "name": "Fleischmarkt", "short": "Fleischmarkt", "lat": 48.21143, "lon": 16.37676, "text": "This street, Fleischmarkt, was once Vienna's Greek quarter. In the eighteenth century, Greek and other Balkan merchants settled here, trading wool, cotton, and spices between the Habsburg and Ottoman worlds. Their legacy is the Greek Orthodox Church of the Holy Trinity, with the richly decorated red and gold façade designed by Theophil Hansen, the same architect who built the Parliament. Next door, at the corner, is one of the oldest inns in the city, the Griechenbeisl, with a history going back centuries. It's tied to one of Vienna's favourite legends: the tale of Augustin, a bagpiper and balladeer. During the plague of sixteen seventy-nine, so the story goes, he fell into a plague pit while drunk, slept the night among the dead, and climbed out the next morning completely unharmed. He became the hero of the folk song O du lieber Augustin. Look for his little figure behind a grating near the inn's door. Now walk west, up the steps, to the small, ivy-covered church perched above the old riverbank.", "audio": "audio/08-fleischmarkt.mp3", "dur": 70.2}, {"id": "ruprecht", "name": "Ruprechtskirche", "short": "Ruprechtskirche", "lat": 48.2118, "lon": 16.37393, "text": "This modest little church is Saint Rupert's, the Ruprechtskirche, traditionally said to be the oldest church in Vienna. Legend dates its founding to the eighth century, and parts of the building you see today go back to the Romanesque period, around a thousand years ago. Back then, this spot stood right above the bank of the Danube, near the old river harbour, where boats unloaded goods, including precious salt. That's why the church is dedicated to Saint Rupert, patron saint of salt miners and merchants. Notice how plain and solid it is compared to the soaring Gothic cathedral you just saw. Down the steps lies a very different Vienna: the lanes around here are nicknamed the Bermuda Triangle, for the bars where people have been disappearing on nights out for decades. Next, we head west through the old lanes, past the high street called Hoher Markt, to a quiet square that holds some of the city's most important memories.", "lp": "t", "audio": "audio/09-ruprecht.mp3", "dur": 59.5}, {"id": "judenplatz", "name": "Judenplatz", "short": "Judenplatz", "lat": 48.2116, "lon": 16.3693, "text": "This is Judenplatz, the heart of Vienna's medieval Jewish quarter. For generations, a thriving community lived around this square, with its synagogue, school, and houses. In fourteen twenty and fourteen twenty-one, that community was destroyed in a persecution known as the Vienna Gesera. Many were expelled or murdered. Beneath your feet lie the excavated foundations of the medieval synagogue, which you can see in the Museum Judenplatz. The concrete block in the centre is the Holocaust Memorial by the British artist Rachel Whiteread, unveiled in the year two thousand. It looks like a library turned inside out. The books face outward, their spines hidden, so no one can read their titles, and the doors cannot be opened. Around its base are the names of the places where some sixty-five thousand Austrian Jews were murdered during the Holocaust. Please take a quiet moment here. When you're ready, walk a short distance southwest to the large, open square called Am Hof.", "lp": "l", "audio": "audio/10-judenplatz.mp3", "dur": 67.3}, {"id": "amhof", "name": "Am Hof", "short": "Am Hof", "lat": 48.2106, "lon": 16.3678, "text": "Am Hof means at the court. In the twelfth century, the Babenberg dukes, who ruled before the Habsburgs, built their residence here, making this the city's first seat of power. It's the largest square in the old town. The column in the middle, topped by the Virgin Mary, gives thanks for the city's survival during the Thirty Years' War. Now look at the white church with the wide balcony, the Church of the Nine Choirs of Angels. On the sixth of August, eighteen-oh-six, a herald stepped onto that balcony and announced that Emperor Francis the Second had laid down the crown of the Holy Roman Empire. After about a thousand years, the empire simply ended, from that very spot. On the other side of the square is the old headquarters of the Vienna fire brigade. And in the Advent season, this square often hosts one of the city's Christmas markets, so keep an eye out for mulled wine. For our final stop, walk west to the Freyung, and turn into Herrengasse, to the café on the corner.", "lp": "b", "audio": "audio/11-amhof.mp3", "dur": 67.7}, {"id": "central", "name": "Café Central", "short": "Café Central", "lat": 48.21028, "lon": 16.3654, "text": "You've made it to Café Central, in the Palais Ferstel. The building was designed by Heinrich von Ferstel and opened in the eighteen seventies, originally as a bank and stock exchange. The café inside soon became the living room of intellectual Vienna. Writers, poets, and thinkers sat here for hours over a single coffee and the newspapers. Near the entrance you'll see a life-size figure of the poet Peter Altenberg, one of the most devoted regulars. He even gave this café as his address. Leon Trotsky is said to have played chess here before the First World War, and it's often noted that Vienna, in the year nineteen thirteen, was home to Trotsky, Stalin, Tito, and Freud all at once. Viennese coffee house culture is so special that it's recognised by UNESCO as intangible cultural heritage. So this is the perfect place to end our walk. Go in, order a Melange, which is Vienna's milky coffee, and maybe a slice of apple strudel. Take your time. In a Viennese coffee house, nobody will ever rush you. Thank you for walking with me, and enjoy the rest of your day in Vienna.", "lp": "l", "audio": "audio/12-central.mp3", "dur": 74.4}];
+const RAD=40;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const aud=$('aud');
+let cur=0,done=new Set(),me=null,acc=0,started=false;
+try{const d=JSON.parse(localStorage.getItem('vt-done')||'[]');d.forEach(x=>done.add(x))}catch(e){}
+const save=()=>{try{localStorage.setItem('vt-done',JSON.stringify([...done]))}catch(e){}};
+const fmt=s=>{s=Math.max(0,Math.round(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const dirUrl=s=>`https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lon}&travelmode=walking`;
+
+/* projection */
+const LAT0=48.2090,LON0=16.3700,K=100000,CL=Math.cos(LAT0*Math.PI/180);
+const P=(lat,lon)=>[((lon-LON0)*CL*K*1.11).toFixed(1),(-(lat-LAT0)*K*1.11).toFixed(1)];
+const pts=a=>a.map(p=>P(p[0],p[1]).join(',')).join(' ');
+const RING=[[48.2152,16.3612],[48.2105,16.3590],[48.2080,16.3588],[48.2050,16.3608],[48.2030,16.3637],[48.2018,16.3672],[48.2023,16.3700],[48.2012,16.3742],[48.2030,16.3780],[48.2063,16.3807],[48.2110,16.3840],[48.2125,16.3790],[48.2155,16.3710],[48.2170,16.3665],[48.2160,16.3628]];
+const CANAL=[[48.2098,16.3905],[48.2128,16.3803],[48.2160,16.3722],[48.2180,16.3668],[48.2200,16.3625]];
+const PARKS=[[[48.2047,16.3644],[48.2033,16.3660],[48.2040,16.3677],[48.2055,16.3664]],[[48.2093,16.3606],[48.2068,16.3626],[48.2076,16.3647],[48.2101,16.3626]],[[48.2047,16.3776],[48.2023,16.3788],[48.2045,16.3818],[48.2068,16.3806]]];
+const svg=$('map');
+const tour=STOPS.filter(s=>s.lat!=null);
+let vb={x:-1350,y:-1050,w:2300,h:2000};
+function setVB(){svg.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`)}
+function draw(){
+  const route=pts(tour.map(s=>[s.lat,s.lon]));
+  let h=`<rect x="-4000" y="-4000" width="8000" height="8000" fill="var(--paper)"/>`;
+  h+=`<polygon points="${pts(RING)}" fill="color-mix(in srgb,var(--paper) 70%,var(--yellow) 12%)" stroke="var(--line)" stroke-width="70" stroke-linejoin="round"/>`;
+  h+=`<polygon points="${pts(RING)}" fill="none" stroke="var(--ring)" stroke-width="46" stroke-linejoin="round"/>`;
+  h+=PARKS.map(p=>`<polygon points="${pts(p)}" fill="var(--park)" stroke="none" rx="20"/>`).join('');
+  h+=`<polyline points="${pts(CANAL)}" fill="none" stroke="var(--water)" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const [cx,cy]=P(48.2168,16.3700);h+=`<text x="${cx}" y="${cy}" font-size="44" fill="var(--mute)" transform="rotate(-27 ${cx} ${cy})" font-family="Inter" font-style="italic">Danube Canal</text>`;
+  const [rx,ry]=P(48.2052,16.3592);h+=`<text x="${rx}" y="${ry}" font-size="38" fill="var(--mute)" transform="rotate(-62 ${rx} ${ry})" font-family="Inter" letter-spacing="2">RINGSTRASSE</text>`;
+  h+=`<polyline points="${route}" fill="none" stroke="var(--green)" stroke-width="14" stroke-dasharray="4 26" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>`;
+  tour.forEach((s,i)=>{const [x,y]=P(s.lat,s.lon);const idx=STOPS.indexOf(s);const st=idx===cur?'now':done.has(s.id)?'done':'';
+    const fill=st==='now'?'var(--red)':st==='done'?'var(--green)':'var(--card)',tc=st?'#fff':'var(--green)';
+    h+=`<g class="pin" data-i="${idx}" tabindex="0" role="button" aria-label="Play stop ${i+1}: ${esc(s.name)}">
+      ${st==='now'?`<circle cx="${x}" cy="${y}" r="9" fill="none" stroke="var(--red)" stroke-width="6" class="pulse" style="transform-origin:${x}px ${y}px;transform:scale(5)"/>`:''}
+      <circle cx="${x}" cy="${y}" r="44" fill="${fill}" stroke="${st==='now'?'var(--red)':'var(--green)'}" stroke-width="9"/>
+      <text x="${x}" y="${+y+16}" text-anchor="middle" font-size="46" font-weight="700" font-family="Josefin Sans" fill="${tc}">${i+1}</text>
+      <text x="${s.lp==='l'?x-56:(s.lp==='t'||s.lp==='b')?x:+x+56}" y="${s.lp==='t'?y-62:s.lp==='b'?+y+88:+y+12}" text-anchor="${s.lp==='l'?'end':(s.lp==='t'||s.lp==='b')?'middle':'start'}" font-size="40" font-weight="600" font-family="Inter" fill="var(--ink)" stroke="var(--paper)" stroke-width="9" paint-order="stroke">${esc(s.short)}</text></g>`});
+  if(me){const [x,y]=P(me[0],me[1]);const r=Math.min(400,acc*1.11);h+=`<circle cx="${x}" cy="${y}" r="${r}" fill="#3b82f6" opacity=".15"/><circle cx="${x}" cy="${y}" r="24" fill="#3b82f6" stroke="#fff" stroke-width="8"/>`}
+  svg.innerHTML=h;setVB();
+}
+svg.addEventListener('click',e=>{const g=e.target.closest('.pin');if(g&&!moved)play(+g.dataset.i)});
+svg.addEventListener('keydown',e=>{const g=e.target.closest('.pin');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();play(+g.dataset.i)}});
+/* pan + pinch */
+const ptrs=new Map();let moved=false,last=null;
+const scale=()=>vb.w/svg.clientWidth;
+svg.addEventListener('pointerdown',e=>{ptrs.set(e.pointerId,[e.clientX,e.clientY]);moved=false;last=null});
+svg.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;const p=ptrs.get(e.pointerId);
+  if(ptrs.size===1){const dx=e.clientX-p[0],dy=e.clientY-p[1];if(Math.abs(dx)+Math.abs(dy)>3)moved=true;if(moved){follow=false;svg.setPointerCapture?.(e.pointerId);vb.x-=dx*scale();vb.y-=dy*scale();setVB()}}
+  ptrs.set(e.pointerId,[e.clientX,e.clientY]);
+  if(ptrs.size===2){moved=true;const [a,b]=[...ptrs.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(last)zoom(last/d);last=d}});
+const up=e=>{ptrs.delete(e.pointerId);if(ptrs.size<2)last=null};
+svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
+svg.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY>0?1.15:.87)},{passive:false});
+function zoom(f){const nw=Math.min(5000,Math.max(500,vb.w*f)),nh=vb.h*nw/vb.w;vb.x+=(vb.w-nw)/2;vb.y+=(vb.h-nh)/2;vb.w=nw;vb.h=nh;setVB()}
+function center(lat,lon){const [x,y]=P(lat,lon);vb.x=x-vb.w/2;vb.y=y-vb.h/2;setVB()}
+$('zin').onclick=()=>zoom(.75);$('zout').onclick=()=>zoom(1.33);
+let follow=false;$('zme').onclick=()=>{follow=true;startGeo();if(me)center(me[0],me[1]);else chip('', 'Finding you…')};
+function fit(){const r=svg.clientWidth/svg.clientHeight;vb.h=1500;vb.w=vb.h*r;if(vb.w<1450){vb.w=1450;vb.h=vb.w/r}const [x,y]=P(48.2092,16.3714);vb.x=x-vb.w/2;vb.y=y-vb.h/2;setVB()}
+new ResizeObserver(fit).observe(svg);
+
+/* list */
+function renderList(){
+  $('list').innerHTML=STOPS.map((s,i)=>`<li class="stop ${i===cur&&started?'now':done.has(s.id)?'done':''}" id="s-${s.id}">
+    <div class="num">${i===0?'♪':i}</div>
+    <div><h3>${esc(s.name)}</h3><div class="meta">${fmt(s.dur)} audio${s.lat?` · <a class="dir" href="${dirUrl(s)}" target="_blank" rel="noopener">Directions</a>`:''}</div></div>
+    <button class="play" data-i="${i}" aria-label="Play ${esc(s.name)}">${i===cur&&!aud.paused?'<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>':'<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>'}</button>
+    <details><summary>Read the transcript</summary><p>${esc(s.text)}</p></details></li>`).join('');
+}
+$('list').addEventListener('click',e=>{const b=e.target.closest('.play');if(b){const i=+b.dataset.i;if(i===cur&&!aud.paused)aud.pause();else play(i)}});
+
+/* audio */
+function play(i){
+  started=true;
+  if(i!==cur||!aud.src){cur=i;aud.src=STOPS[i].audio;}
+  aud.play().catch(()=>{$('ptime').textContent='Tap ▶ to play'});
+  $('nextBox').style.display='none';
+  if(STOPS[i].lat)center(STOPS[i].lat,STOPS[i].lon);
+  meta();sync();
+}
+function sync(){
+  const s=STOPS[cur];$('ptitle').textContent=(cur?cur+'. ':'')+s.name;
+  $('ppi').innerHTML=aud.paused?'<path d="M7 4v16l13-8z"/>':'<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>';
+  $('pp').setAttribute('aria-label',aud.paused?'Play':'Pause');
+  renderList();draw();
+}
+function meta(){if('mediaSession' in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:STOPS[cur].name,artist:'Vienna Walking Tour',album:'Innere Stadt'});
+  navigator.mediaSession.setActionHandler('nexttrack',()=>cur<STOPS.length-1&&play(cur+1));
+  navigator.mediaSession.setActionHandler('previoustrack',()=>cur>0&&play(cur-1));}catch(e){}}}
+aud.addEventListener('timeupdate',()=>{const d=aud.duration||STOPS[cur].dur;$('fill').style.width=(100*aud.currentTime/d)+'%';$('ptime').textContent=fmt(aud.currentTime)+' / '+fmt(d)});
+aud.addEventListener('play',sync);aud.addEventListener('pause',sync);
+aud.addEventListener('ended',()=>{done.add(STOPS[cur].id);save();const n=STOPS[cur+1];
+  if(n){$('nextBox').innerHTML=`Next: walk to <b>${esc(n.name)}</b> · <a href="${dirUrl(n)}" target="_blank" rel="noopener">Directions</a> · <a href="#" id="playNext">Play now</a>`;$('nextBox').style.display='block';
+    $('playNext').onclick=e=>{e.preventDefault();play(cur+1)}}
+  else{$('nextBox').innerHTML='Tour complete. Enjoy your Melange!';$('nextBox').style.display='block'}
+  sync()});
+$('pp').onclick=()=>{if(!started){play(0);return}aud.paused?play(cur):aud.pause()};
+$('prev').onclick=()=>cur>0&&play(cur-1);$('next').onclick=()=>cur<STOPS.length-1&&play(cur+1);
+$('back15').onclick=()=>{aud.currentTime=Math.max(0,aud.currentTime-15)};
+$('bar').onclick=e=>{const r=$('bar').getBoundingClientRect();if(aud.duration)aud.currentTime=aud.duration*(e.clientX-r.left)/r.width};
+$('startBtn').onclick=()=>{play(0);startGeo()};
+$('resetBtn').onclick=()=>{done.clear();save();cur=0;aud.pause();aud.removeAttribute('src');started=false;$('nextBox').style.display='none';sync()};
+
+/* geolocation */
+function dist(a,b,c,d){const R=6371000,t=Math.PI/180,x=(d-b)*t*Math.cos((a+c)/2*t),y=(c-a)*t;return Math.hypot(x,y)*R}
+function chip(state,txt){const c=$('gps');c.className='chip '+state;c.lastElementChild.textContent=txt}
+let watching=false,first=true;
+function startGeo(){
+  if(watching)return;
+  if(!('geolocation' in navigator)){chip('off','Location unavailable · tap to play');return}
+  watching=true;
+  try{navigator.geolocation.watchPosition(p=>{
+    me=[p.coords.latitude,p.coords.longitude];acc=p.coords.accuracy||30;
+    let best=null,bd=1e9;STOPS.forEach((s,i)=>{if(!s.lat)return;const d=dist(me[0],me[1],s.lat,s.lon);if(d<bd){bd=d;best=i}});
+    const near=STOPS[best];chip('on',bd<RAD?`At ${near.short}`:`${Math.round(bd)} m to ${near.short}`);
+    if(bd<RAD&&!done.has(near.id)&&best!==cur&&(aud.paused||aud.ended))play(best);
+    else if(bd<RAD&&best===cur&&aud.paused&&!done.has(near.id)&&aud.currentTime===0)play(best);
+    if(follow||first){first=false;center(me[0],me[1])}
+    draw();
+  },err=>{watching=false;chip('off','No GPS here · tap ▶ at each stop');$('hint').textContent='This view can’t read your location, so tap ▶ when you reach each stop. Use the Directions links to navigate.'},
+  {enableHighAccuracy:true,maximumAge:5000,timeout:20000})}catch(e){watching=false;chip('off','No GPS here · tap ▶ at each stop')}
+}
+startGeo();
+renderList();draw();
+}
+</script>
+</body>
+</html>
