@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whitefish Area Cameras | John Real</title>
+<meta name="robots" content="noindex">
+<style>
+  :root{--bg:#0f1419;--card:#182029;--card2:#1f2933;--line:#2c3a47;--text:#e8edf2;--muted:#93a1af;--accent:#5aa9e6;--warn:#ff6b6b;--watch:#ffb347;--adv:#f4d35e;--ok:#6fcf97}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  a{color:var(--accent)}
+  header,main{max-width:1200px;margin:0 auto;padding:0 16px}
+  header{padding-top:20px}
+  h1{font-size:22px;margin:0 0 4px}
+  h2{font-size:17px;margin:26px 0 4px}
+  .sub,.muted{color:var(--muted);font-size:13px}
+  .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+  button{background:var(--accent);color:#06121c;border:0;border-radius:8px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer}
+  .btn{display:inline-block;text-decoration:none;background:var(--card2);border:1px solid var(--line);color:var(--text);padding:7px 10px;border-radius:8px;font-size:13px}
+  .btn:hover{border-color:var(--accent)}
+  .wx{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+  .wx .big{font-size:24px;font-weight:700}
+  .wx .txt{flex:1;min-width:200px}
+  .pill{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;margin:2px 4px 2px 0;color:#111}
+  .pill.warning{background:var(--warn)}.pill.watch{background:var(--watch)}.pill.advisory{background:var(--adv)}.pill.none{background:var(--ok)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-top:10px}
+  .cam{position:relative;display:block;background:#000;border-radius:10px;overflow:hidden;aspect-ratio:16/10;text-decoration:none;color:var(--text)}
+  .cam img{width:100%;height:100%;object-fit:cover;display:block}
+  .cam span{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.8));font-size:13px;padding:14px 8px 6px;font-weight:600}
+  .cam span small{display:block;font-weight:400;color:#c7d0d9;font-size:11px}
+  .cam.wide{grid-column:1/-1;aspect-ratio:auto}
+  .cam.wide img{height:auto;object-fit:contain}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:10px}
+  .tile{display:block;text-decoration:none;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+  .tile:hover{border-color:var(--accent)}
+  .tile b{display:block}
+  .tile small{color:var(--muted)}
+  footer{color:var(--muted);font-size:12px;text-align:center;padding:24px 16px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Whitefish area cameras</h1>
+  <div class="sub">Whitefish Mountain, Glacier's west side and Flathead Valley highways. Images refresh every 5 minutes. <span id="updated"></span></div>
+  <div class="bar">
+    <button id="refresh">Refresh now</button>
+    <a class="btn" href="/roads/">Spokane → Whitefish road check</a>
+    <a class="btn" href="https://www.mdt.mt.gov/travinfo/" target="_blank" rel="noopener">Montana 511</a>
+  </div>
+</header>
+<main>
+  <div class="wx" id="wx"><span class="muted">Loading Whitefish forecast…</span></div>
+
+  <h2>Whitefish Mountain Resort</h2>
+  <div class="muted">Source: <a href="https://skiwhitefish.com/webcams/" target="_blank" rel="noopener">skiwhitefish.com/webcams</a></div>
+  <div class="grid" id="wmr"></div>
+
+  <h2>Glacier National Park, west side</h2>
+  <div class="muted">Source: <a href="https://www.nps.gov/glac/learn/photosmultimedia/webcams.htm" target="_blank" rel="noopener">NPS Glacier webcams</a></div>
+  <div class="grid" id="glac"></div>
+
+  <h2>Flathead Valley highway cameras (MDT)</h2>
+  <div class="muted">Montana posts these under file names that change every 15 minutes, so they can't be shown here. Each opens MDT's live page with 3–5 camera views plus road temperature and surface condition.</div>
+  <div class="tiles" id="mdt"></div>
+</main>
+<footer>Camera images belong to Whitefish Mountain Resort, the National Park Service and the Montana Department of Transportation. Forecast: api.weather.gov. Night images may be dark.</footer>
+
+<script>
+const WMR = [
+  ["https://backend.roundshot.com/cams/19bbc62d60b23cf8e9fbdbddb275e7e8/optional","Summit Panorama","Big Mountain summit · tap for the 360° view","https://skiwhitefish.roundshot.com/summit/",true],
+  ["https://skiwhitefish.com/inbound/cams/2425_StumpyCam.jpg","Storm Cam","Snow stake"],
+  ["https://skiwhitefish.com/inbound/cams/newbaselodge.jpg","Base Lodge","Base area"],
+  ["https://skiwhitefish.com/inbound/cams/hellroaring_chalet.jpg","Lift Plaza","Hellroaring / Chalet"]
+];
+const NPS = "https://www.nps.gov/webcams-glac/";
+const GLAC = [
+  ["WestEntrance.jpg","West Entrance","West Glacier"],
+  ["ApgarVillage.jpg","Apgar Village","Foot of Lake McDonald"],
+  ["ApgarVisitorCenter.jpg","Apgar Visitor Center","Apgar"],
+  ["LakeMcDonald1.jpg","Lake McDonald","Looking up the lake"],
+  ["lakemcdonaldptz.jpg","Lake McDonald (PTZ)","Rotating view"],
+  ["ApgarLookout-01.jpg","Apgar Lookout","Above Apgar"],
+  ["MiddleForkBridge.jpg","Middle Fork Bridge","Middle Fork Flathead River"],
+  ["Headquarters.jpg","Park Headquarters","West Glacier"]
+];
+const MDT = [
+  [628001,"Dickey Lake","US-93 MP 160, north of Whitefish toward Eureka"],
+  [628013,"Blue Moon","US-2 MP 133.9, Columbia Falls"],
+  [628006,"Hungry Horse","US-2 MP 142.1"],
+  [628014,"West Glacier","US-2 at the park entrance"],
+  [628000,"Essex","US-2 MP 179.9, Marias Pass side"],
+  [628002,"Flathead River","MT-35 near Kalispell"],
+  [628012,"Yellow Bay","MT-35, Flathead Lake east shore"],
+  [628010,"Elmo","US-93 MP 77.5, Flathead Lake west shore"],
+  [628005,"Swan Lake","MT-83"],
+  [628004,"Crystal Creek","US-2 MP 53.1, Libby → Kalispell"]
+];
+let bust = Date.now();
+const esc = s => String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const q = u => u + (u.includes('?')?'&':'?') + 't=' + bust;
+function camHTML(src,title,sub,href,wide){
+  return `<a class="cam${wide?' wide':''}" href="${href||src}" target="_blank" rel="noopener">
+    <img loading="lazy" data-src="${src}" src="${q(src)}" alt="${esc(title)}" onerror="this.closest('.cam').style.opacity=.35">
+    <span>${esc(title)}<small>${esc(sub)}</small></span></a>`;
+}
+function render(){
+  document.getElementById('wmr').innerHTML = WMR.map(c=>camHTML(...c)).join('');
+  document.getElementById('glac').innerHTML = GLAC.map(([f,t,s])=>camHTML(NPS+f,t,s)).join('');
+  document.getElementById('mdt').innerHTML = MDT.map(([id,t,s])=>`<a class="tile" href="https://app.mdt.mt.gov/atms/public/rwis/${id}" target="_blank" rel="noopener"><b>📷 ${esc(t)}</b><small>${esc(s)}</small></a>`).join('');
+}
+function refreshImgs(){
+  bust = Date.now();
+  document.querySelectorAll('img[data-src]').forEach(i=>{ i.src = q(i.dataset.src); i.closest('.cam').style.opacity=1; });
+  document.getElementById('updated').textContent = 'Updated ' + new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}) + '.';
+}
+async function loadWx(){
+  const el = document.getElementById('wx'), pt='48.4110,-114.3380';
+  try{
+    const [meta, al] = await Promise.all([
+      fetch(`https://api.weather.gov/points/${pt}`).then(r=>r.json()),
+      fetch(`https://api.weather.gov/alerts/active?point=${pt}`).then(r=>r.json())
+    ]);
+    const fc = await fetch(meta.properties.forecast).then(r=>r.json());
+    const p = fc.properties.periods[0], n = fc.properties.periods[1];
+    const sev = e => e.toLowerCase().includes('warning')?'warning':e.toLowerCase().includes('watch')?'watch':'advisory';
+    const pills = (al.features||[]).map(f=>`<span class="pill ${sev(f.properties.event)}" title="${esc(f.properties.headline)}">${esc(f.properties.event)}</span>`).join('') || '<span class="pill none">No alerts</span>';
+    el.innerHTML = `<div class="big">${p.temperature}°${p.temperatureUnit}</div>
+      <div class="txt"><b>Whitefish · ${esc(p.name)}:</b> ${esc(p.shortForecast)}<br>
+      <span class="muted">${esc(n.name)}: ${esc(n.shortForecast)}, ${n.isDaytime?'high':'low'} ${n.temperature}°</span><br>${pills}</div>
+      <a class="btn" href="https://forecast.weather.gov/MapClick.php?lat=48.411&lon=-114.338" target="_blank" rel="noopener">Full forecast</a>`;
+  }catch(e){ el.innerHTML = '<span class="muted">Forecast unavailable right now.</span>'; }
+}
+document.getElementById('refresh').addEventListener('click',()=>{ refreshImgs(); loadWx(); });
+render(); refreshImgs(); loadWx();
+setInterval(refreshImgs, 300000);
+</script>
+</body>
+</html>
