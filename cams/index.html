@@ -42,7 +42,7 @@
 <body>
 <header>
   <h1>Whitefish area cameras</h1>
-  <div class="sub">Whitefish Mountain, Glacier's west side and Flathead Valley highways. Images refresh every 5 minutes. <span id="updated"></span></div>
+  <div class="sub">Whitefish Lake, town, Whitefish Mountain, Glacier and Flathead Valley highways. Images refresh every 5 minutes. <span id="updated"></span></div>
   <div class="bar">
     <button id="refresh">Refresh now</button>
     <a class="btn" href="/roads/">Spokane → Whitefish road check</a>
@@ -52,11 +52,15 @@
 <main>
   <div class="wx" id="wx"><span class="muted">Loading Whitefish forecast…</span></div>
 
+  <h2>Whitefish town &amp; lake</h2>
+  <div class="muted">Sources: <a href="https://explorewhitefish.com/webcams" target="_blank" rel="noopener">Explore Whitefish webcams</a> (City Beach and Depot Park cams are offline for upgrades)</div>
+  <div class="grid" id="town"></div>
+
   <h2>Whitefish Mountain Resort</h2>
   <div class="muted">Source: <a href="https://skiwhitefish.com/webcams/" target="_blank" rel="noopener">skiwhitefish.com/webcams</a></div>
   <div class="grid" id="wmr"></div>
 
-  <h2>Glacier National Park, west side</h2>
+  <h2>Glacier National Park</h2>
   <div class="muted">Source: <a href="https://www.nps.gov/glac/learn/photosmultimedia/webcams.htm" target="_blank" rel="noopener">NPS Glacier webcams</a></div>
   <div class="grid" id="glac"></div>
 
@@ -64,7 +68,7 @@
   <div class="muted">Montana posts these under file names that change every 15 minutes, so they can't be shown here. Each opens MDT's live page with 3–5 camera views plus road temperature and surface condition.</div>
   <div class="tiles" id="mdt"></div>
 </main>
-<footer>Camera images belong to Whitefish Mountain Resort, the National Park Service and the Montana Department of Transportation. Forecast: api.weather.gov. Night images may be dark.</footer>
+<footer>Camera images belong to The Lodge at Whitefish Lake, the Whitefish Dog Park, Whitefish Mountain Resort, the National Park Service and the Montana Department of Transportation. Forecast: api.weather.gov. Night images may be dark.</footer>
 
 <script>
 const WMR = [
@@ -72,6 +76,10 @@ const WMR = [
   ["https://skiwhitefish.com/inbound/cams/2425_StumpyCam.jpg","Storm Cam","Snow stake"],
   ["https://skiwhitefish.com/inbound/cams/newbaselodge.jpg","Base Lodge","Base area"],
   ["https://skiwhitefish.com/inbound/cams/hellroaring_chalet.jpg","Lift Plaza","Hellroaring / Chalet"]
+];
+const TOWN = [
+  ["https://backend.roundshot.com/cams/8b8e7f6157f209dd0cc9a22f1656cba5/medium","Whitefish Lake","Lodge at Whitefish Lake rooftop · tap for the 360° view","https://lodgeatwhitefishlake.roundshot.com/#/",true],
+  ["https://whitefish-dog-park-cam.s3.us-east-2.amazonaws.com/images/currentImage.jpeg","Whitefish Dog Park","Rotates toward Glacier and Big Mountain"]
 ];
 const NPS = "https://www.nps.gov/webcams-glac/";
 const GLAC = [
@@ -82,7 +90,8 @@ const GLAC = [
   ["lakemcdonaldptz.jpg","Lake McDonald (PTZ)","Rotating view"],
   ["ApgarLookout-01.jpg","Apgar Lookout","Above Apgar"],
   ["MiddleForkBridge.jpg","Middle Fork Bridge","Middle Fork Flathead River"],
-  ["Headquarters.jpg","Park Headquarters","West Glacier"]
+  ["Headquarters.jpg","Park Headquarters","West Glacier"],
+  ["StMaryPTZ.jpg","St. Mary","East side"]
 ];
 const MDT = [
   [628001,"Dickey Lake","US-93 MP 160, north of Whitefish toward Eureka"],
@@ -105,6 +114,7 @@ function camHTML(src,title,sub,href,wide){
     <span>${esc(title)}<small>${esc(sub)}</small></span></a>`;
 }
 function render(){
+  document.getElementById('town').innerHTML = TOWN.map(c=>camHTML(...c)).join('');
   document.getElementById('wmr').innerHTML = WMR.map(c=>camHTML(...c)).join('');
   document.getElementById('glac').innerHTML = GLAC.map(([f,t,s])=>camHTML(NPS+f,t,s)).join('');
   document.getElementById('mdt').innerHTML = MDT.map(([id,t,s])=>`<a class="tile" href="https://app.mdt.mt.gov/atms/public/rwis/${id}" target="_blank" rel="noopener"><b>📷 ${esc(t)}</b><small>${esc(s)}</small></a>`).join('');
