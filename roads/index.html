@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spokane → Whitefish Road Check | John Real</title>
+<meta name="robots" content="noindex">
+<style>
+  :root{
+    --bg:#0f1419; --card:#182029; --card2:#1f2933; --line:#2c3a47;
+    --text:#e8edf2; --muted:#93a1af; --accent:#5aa9e6;
+    --warn:#ff6b6b; --watch:#ffb347; --adv:#f4d35e; --ok:#6fcf97;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  a{color:var(--accent)}
+  header{padding:20px 16px 8px;max-width:1100px;margin:0 auto}
+  h1{font-size:22px;margin:0 0 4px}
+  .sub{color:var(--muted);font-size:13px}
+  main{max-width:1100px;margin:0 auto;padding:0 16px 40px}
+  .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+  .bar label{font-size:13px;color:var(--muted)}
+  input[type=datetime-local]{background:var(--card2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:inherit}
+  button{background:var(--accent);color:#06121c;border:0;border-radius:8px;padding:8px 14px;font-weight:600;font:inherit;cursor:pointer}
+  button.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+  .decide{background:linear-gradient(135deg,#1d2b38,#182029);border:1px solid var(--line);border-left:4px solid var(--watch);border-radius:12px;padding:14px 16px;margin:12px 0}
+  .decide h2{margin:0 0 6px;font-size:16px}
+  .decide ol{margin:6px 0 0;padding-left:20px}
+  .tabs{display:flex;gap:8px;margin:18px 0 10px}
+  .tab{flex:1;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;cursor:pointer;color:var(--text);font-weight:600}
+  .tab.on{background:var(--accent);color:#06121c;border-color:var(--accent)}
+  .tab small{display:block;font-weight:400;font-size:12px;opacity:.8}
+  .alerts{margin:10px 0 16px}
+  .alert{border-radius:10px;padding:10px 12px;margin:8px 0;background:var(--card);border-left:4px solid var(--adv)}
+  .alert.warning{border-left-color:var(--warn)} .alert.watch{border-left-color:var(--watch)}
+  .alert summary{cursor:pointer;font-weight:600}
+  .alert .meta{color:var(--muted);font-size:12px;margin-top:2px}
+  .alert pre{white-space:pre-wrap;font:13px/1.4 inherit;color:#cfd8e1;margin:8px 0 0}
+  .stop{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:12px 0;overflow:hidden}
+  .stophead{display:flex;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .stophead h3{margin:0;font-size:16px}
+  .stophead .road{color:var(--muted);font-size:12px}
+  .eta{text-align:right;font-size:13px}
+  .eta b{font-size:15px}
+  .fc{padding:10px 14px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line);background:var(--card2)}
+  .fc .big{font-size:20px;font-weight:700}
+  .fc .txt{flex:1;min-width:160px}
+  .pill{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;margin:2px 4px 2px 0;color:#111}
+  .pill.warning{background:var(--warn)} .pill.watch{background:var(--watch)} .pill.advisory{background:var(--adv)} .pill.none{background:var(--ok)}
+  .cams{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;padding:10px 14px}
+  .cam{position:relative;background:#000;border-radius:8px;overflow:hidden;aspect-ratio:4/3}
+  .cam img{width:100%;height:100%;object-fit:cover;display:block}
+  .cam span{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.6);font-size:11px;padding:3px 6px}
+  .links{padding:4px 14px 12px;display:flex;flex-wrap:wrap;gap:8px}
+  .btn{display:inline-block;text-decoration:none;background:var(--card2);border:1px solid var(--line);color:var(--text);padding:7px 10px;border-radius:8px;font-size:13px}
+  .btn:hover{border-color:var(--accent)}
+  .note{color:var(--muted);font-size:12px;padding:0 14px 10px}
+  .sources{margin-top:24px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .sources h2{font-size:16px;margin:0 0 8px}
+  .sources ul{margin:0;padding-left:18px}
+  .sources li{margin:4px 0}
+  .muted{color:var(--muted)}
+  .err{color:var(--warn);font-size:12px}
+  footer{color:var(--muted);font-size:12px;text-align:center;padding:20px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Spokane → Whitefish road check</h1>
+  <div class="sub">Live NWS alerts and forecasts at the time you'll reach each point, plus Idaho and Montana road cameras. <span id="updated"></span></div>
+</header>
+<main>
+  <div class="bar">
+    <label for="dep">Leave Spokane (Pacific time)</label>
+    <input type="datetime-local" id="dep" value="2026-12-19T11:30">
+    <button id="refresh">Refresh everything</button>
+    <button class="ghost" id="nowbtn">Leave now</button>
+  </div>
+
+  <div class="decide">
+    <h2>The go/no-go on Lookout Pass</h2>
+    Check the Idaho Lookout Pass cameras below about 9–10am Pacific on departure day.
+    <ol>
+      <li><b>Road surface showing</b> (wet, bare tire tracks): I-90 is fine.</li>
+      <li><b>Fully white or snow-packed, or trucks chaining up</b>: take US-2 through Sandpoint instead.</li>
+      <li>Any <b>closure</b> on Idaho 511 or Montana 511: US-2, no question.</li>
+    </ol>
+  </div>
+
+  <div class="tabs">
+    <div class="tab on" data-route="i90">I-90 via Lookout Pass<small>Kellogg · Lookout · St. Regis · Plains · Elmo</small></div>
+    <div class="tab" data-route="us2">US-95 / US-2 via Sandpoint<small>Sandpoint · Bonners Ferry · Libby · Kalispell</small></div>
+  </div>
+
+  <section class="alerts" id="alerts"><div class="muted">Loading NWS alerts…</div></section>
+  <section id="stops"></section>
+
+  <section class="sources">
+    <h2>Real-time sources</h2>
+    <ul>
+      <li><a href="https://511.idaho.gov/map" target="_blank" rel="noopener">Idaho 511 map</a>: closures, road conditions, all Idaho cameras (also the Idaho 511 app)</li>
+      <li><a href="https://www.mdt.mt.gov/travinfo/" target="_blank" rel="noopener">Montana 511 / MDT Travel Info</a>: road report, closures, incidents (also the MDT 511 app)</li>
+      <li><a href="https://app.mdt.mt.gov/atms/public/cameras/area/150" target="_blank" rel="noopener">MDT Missoula area cameras</a> (Lookout, Taft, St. Regis, Evaro) · <a href="https://app.mdt.mt.gov/atms/public/cameras/area/628" target="_blank" rel="noopener">MDT Kalispell area cameras</a> (Yaak Hill, Crystal Creek, Elmo)</li>
+      <li><a href="https://www.facebook.com/IdahoStatePolice" target="_blank" rel="noopener">Idaho State Police</a>: crash and Lookout Pass chain-up posts (District 1)</li>
+      <li><a href="https://www.weather.gov/otx/" target="_blank" rel="noopener">NWS Spokane</a> · <a href="https://www.weather.gov/mso/" target="_blank" rel="noopener">NWS Missoula</a></li>
+      <li>Phone: dial 511 in Idaho or Montana for the road report</li>
+    </ul>
+  </section>
+</main>
+<footer>Forecasts and alerts: api.weather.gov. Cameras: Idaho Transportation Department and Montana Department of Transportation. Camera images refresh every 5 minutes; night images may be dark.</footer>
+
+<script>
+// ---------- Route data ----------
+// min = minutes after leaving Spokane; tz = local time zone at that stop
+const ID_CAM = id => `https://511.idaho.gov/map/Cctv/${id}`;
+const MDT_SITE = id => `https://app.mdt.mt.gov/atms/public/rwis/${id}`;
+const PT = 'America/Los_Angeles', MT = 'America/Denver';
+
+const ROUTES = {
+  i90: [
+    {name:"Coeur d'Alene", road:"I-90 / US-95 interchange", elev:"2,180 ft", lat:47.699, lon:-116.792, min:35, tz:PT,
+      cams:[[1236,"US-95 at I-90"],[534,"I-90 Veterans Memorial Bridge"],[535,"Veterans Bridge view 2"]]},
+    {name:"Fourth of July Pass", road:"I-90 summit", elev:"3,070 ft", lat:47.6224, lon:-116.526, min:55, tz:PT,
+      cams:[[531,"Fourth of July Summit"],[532,"Summit view 2"],[533,"Summit view 3"]]},
+    {name:"Cataldo / Kellogg", road:"I-90 Silver Valley", elev:"2,150 ft", lat:47.5468, lon:-116.331, min:70, tz:PT,
+      cams:[[528,"I-90 Cataldo"],[529,"Cataldo view 2"],[530,"Cataldo view 3"]]},
+    {name:"Wallace", road:"I-90", elev:"2,730 ft", lat:47.4745, lon:-115.906, min:95, tz:PT,
+      cams:[[521,"I-90 Wallace"],[522,"Wallace view 2"],[523,"Wallace view 3"]]},
+    {name:"Lookout Pass", road:"I-90 summit, ID/MT line", elev:"4,710 ft", lat:47.4611, lon:-115.694, min:110, tz:MT, key:true,
+      cams:[[518,"Lookout Pass (ID)"],[519,"Lookout view 2"],[520,"Lookout view 3"],[517,"Lookout Pass MT side"]],
+      mdt:[[150000,"Lookout Pass (MDT, 5 views + pavement sensor)"],[150015,"Taft, I-90 MP 6.4"]]},
+    {name:"St. Regis", road:"I-90 MP 33", elev:"2,640 ft", lat:47.30, lon:-115.10, min:150, tz:MT,
+      mdt:[[150012,"St. Regis cameras + sensors"]]},
+    {name:"Plains", road:"MT-135 / MT-200", elev:"2,480 ft", lat:47.46, lon:-114.88, min:200, tz:MT,
+      mdt:[[150003,"Trout Creek, MT-200 (nearest MDT site)"]],
+      note:"No state camera on MT-135. Trout Creek is farther west on MT-200, but shows the Clark Fork valley."},
+    {name:"Elmo / Flathead Lake", road:"MT-28 to US-93", elev:"2,920 ft", lat:47.83, lon:-114.35, min:240, tz:MT,
+      mdt:[[628010,"Elmo, US-93 MP 77.5"]]},
+    {name:"Whitefish", road:"Arrival", elev:"3,030 ft", lat:48.411, lon:-114.338, min:300, tz:MT,
+      mdt:[[628013,"Blue Moon, US-2 near Columbia Falls"]]}
+  ],
+  us2: [
+    {name:"Coeur d'Alene / US-95 north", road:"US-95 at I-90", elev:"2,180 ft", lat:47.73, lon:-116.79, min:35, tz:PT,
+      cams:[[1236,"US-95 at I-90"],[1240,"US-95 Garwood"]]},
+    {name:"Granite Hill", road:"US-95 near Athol", elev:"2,450 ft", lat:47.9923, lon:-116.682, min:60, tz:PT,
+      cams:[[561,"US-95 Granite Hill"],[562,"Granite Hill view 2"],[563,"Granite Hill view 3"]]},
+    {name:"Sandpoint", road:"US-95 / US-2", elev:"2,090 ft", lat:48.281, lon:-116.547, min:85, tz:PT,
+      cams:[[574,"US-95 Sandpoint"],[575,"Sandpoint view 2"],[576,"Sandpoint view 3"]]},
+    {name:"Bonners Ferry", road:"US-95 / US-2", elev:"1,800 ft", lat:48.69, lon:-116.32, min:120, tz:PT,
+      cams:[[585,"US-95 Five Mile Hill (north of Bonners Ferry)"],[586,"Five Mile Hill view 2"]],
+      note:"Closest Idaho camera is north of town on US-95. You'll turn east on US-2 before it."},
+    {name:"Troy / Yaak Hill", road:"US-2 MP 4.8", elev:"2,200 ft", lat:48.46, lon:-115.92, min:160, tz:MT,
+      mdt:[[628003,"Yaak Hill, US-2 MP 4.8"]]},
+    {name:"Libby", road:"US-2", elev:"2,090 ft", lat:48.39, lon:-115.55, min:185, tz:MT},
+    {name:"Crystal Creek / high point", road:"US-2 MP 53, Libby → Kalispell", elev:"3,030 ft", lat:48.12, lon:-115.20, min:215, tz:MT, key:true,
+      mdt:[[628004,"Crystal Creek, US-2 MP 53.1"]],
+      note:"The stretch most likely to be snow-packed on this route. Spotty cell service."},
+    {name:"Kalispell", road:"US-2 / US-93", elev:"2,960 ft", lat:48.20, lon:-114.31, min:280, tz:MT,
+      mdt:[[628013,"Blue Moon, US-2 near Columbia Falls"]]},
+    {name:"Whitefish", road:"Arrival", elev:"3,030 ft", lat:48.411, lon:-114.338, min:300, tz:MT}
+  ]
+};
+
+// ---------- Helpers ----------
+const $ = s => document.querySelector(s);
+const cache = {};
+async function getJSON(url){
+  if(cache[url]) return cache[url];
+  const p = fetch(url,{headers:{Accept:'application/geo+json'}}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); });
+  cache[url]=p; p.catch(()=>delete cache[url]); return p;
+}
+function depTime(){
+  // datetime-local is read as Pacific Standard Time (UTC-8 in December)
+  const v = $('#dep').value; if(!v) return new Date();
+  const [d,t] = v.split('T'); const [Y,M,D] = d.split('-').map(Number); const [h,m] = t.split(':').map(Number);
+  return new Date(Date.UTC(Y,M-1,D,h+8,m));
+}
+const fmt = (date,tz) => date.toLocaleString('en-US',{timeZone:tz,weekday:'short',hour:'numeric',minute:'2-digit'}) + (tz===PT?' PT':' MT');
+function sevClass(ev){ ev=ev.toLowerCase(); return ev.includes('warning')?'warning':ev.includes('watch')?'watch':'advisory'; }
+const esc = s => String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let route='i90', bust=Date.now();
+
+// ---------- Rendering ----------
+function render(){
+  const dep = depTime();
+  $('#stops').innerHTML = ROUTES[route].map((s,i)=>{
+    const eta = new Date(dep.getTime()+s.min*60000);
+    const cams = (s.cams||[]).map(([id,label])=>`<a class="cam" href="${ID_CAM(id)}" target="_blank" rel="noopener"><img loading="lazy" alt="${esc(label)}" src="${ID_CAM(id)}?t=${bust}" onerror="this.parentNode.style.display='none'"><span>${esc(label)}</span></a>`).join('');
+    const mdt = (s.mdt||[]).map(([id,label])=>`<a class="btn" href="${MDT_SITE(id)}" target="_blank" rel="noopener">📷 ${esc(label)}</a>`).join('');
+    return `<article class="stop" ${s.key?'style="border-color:var(--watch)"':''}>
+      <div class="stophead"><div><h3>${s.key?'⚠️ ':''}${esc(s.name)}</h3><div class="road">${esc(s.road)} · ${esc(s.elev)}</div><div id="al-${i}"></div></div>
+      <div class="eta">ETA<br><b>${fmt(eta,s.tz)}</b></div></div>
+      <div class="fc" id="fc-${i}"><span class="muted">Loading forecast for your arrival hour…</span></div>
+      ${cams?`<div class="cams">${cams}</div>`:''}
+      ${mdt?`<div class="links">${mdt}</div>`:''}
+      ${s.note?`<div class="note">${esc(s.note)}</div>`:''}
+    </article>`;
+  }).join('');
+  loadData();
+}
+
+async function loadData(){
+  const dep = depTime();
+  const stops = ROUTES[route];
+  const allAlerts = new Map();
+  await Promise.all(stops.map(async (s,i)=>{
+    const pt = `${s.lat.toFixed(4)},${s.lon.toFixed(4)}`;
+    // Alerts at this point
+    try{
+      const a = await getJSON(`https://api.weather.gov/alerts/active?point=${pt}`);
+      const feats = a.features||[];
+      $(`#al-${i}`).innerHTML = feats.length
+        ? feats.map(f=>`<span class="pill ${sevClass(f.properties.event)}">${esc(f.properties.event)}</span>`).join('')
+        : '<span class="pill none">No alerts</span>';
+      feats.forEach(f=>{ const p=f.properties; if(!allAlerts.has(p.id)) allAlerts.set(p.id,{p,stops:[s.name]}); else allAlerts.get(p.id).stops.push(s.name); });
+    }catch(e){ $(`#al-${i}`).innerHTML='<span class="err">Alerts unavailable</span>'; }
+    // Hourly forecast at ETA
+    try{
+      const meta = await getJSON(`https://api.weather.gov/points/${pt}`);
+      const hr = await getJSON(meta.properties.forecastHourly);
+      const eta = new Date(dep.getTime()+s.min*60000);
+      const per = hr.properties.periods.find(p=>new Date(p.startTime)<=eta && new Date(p.endTime)>eta);
+      const el = $(`#fc-${i}`);
+      if(!per){ el.innerHTML='<span class="muted">Your arrival time is outside the hourly forecast window.</span>'; return; }
+      const pop = per.probabilityOfPrecipitation?.value ?? 0;
+      el.innerHTML = `<div class="big">${per.temperature}°${per.temperatureUnit}</div>
+        <div class="txt"><b>${esc(per.shortForecast)}</b><br><span class="muted">${pop}% precip · wind ${esc(per.windSpeed)} ${esc(per.windDirection)} · forecast hour ${fmt(new Date(per.startTime),s.tz)}</span></div>`;
+    }catch(e){ $(`#fc-${i}`).innerHTML='<span class="err">Forecast unavailable right now. Try Refresh.</span>'; }
+  }));
+  // Route-wide alert list
+  const list=[...allAlerts.values()].sort((a,b)=>({warning:0,watch:1,advisory:2}[sevClass(a.p.event)]-{warning:0,watch:1,advisory:2}[sevClass(b.p.event)]));
+  $('#alerts').innerHTML = list.length ? `<h2 style="font-size:16px;margin:0 0 4px">Active NWS alerts on this route (${list.length})</h2>` + list.map(({p,stops})=>`
+    <details class="alert ${sevClass(p.event)}"><summary>${esc(p.event)}: ${esc(stops.join(', '))}</summary>
+      <div class="meta">${esc(p.senderName)} · until ${p.ends||p.expires?new Date(p.ends||p.expires).toLocaleString('en-US',{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'}):'further notice'}</div>
+      <pre>${esc(p.headline)}\n\n${esc(p.description)}${p.instruction?'\n\n'+esc(p.instruction):''}</pre></details>`).join('')
+    : '<div class="alert" style="border-left-color:var(--ok)">No active NWS alerts along this route.</div>';
+  $('#updated').textContent = 'Updated ' + new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}) + '.';
+}
+
+// ---------- Events ----------
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on')); t.classList.add('on'); route=t.dataset.route; render();
+}));
+$('#dep').addEventListener('change',render);
+$('#refresh').addEventListener('click',()=>{ for(const k in cache) delete cache[k]; bust=Date.now(); render(); });
+$('#nowbtn').addEventListener('click',()=>{
+  const p = new Date(Date.now()-8*3600000).toISOString().slice(0,16); $('#dep').value=p; render();
+});
+// Refresh camera images every 5 minutes
+setInterval(()=>{ bust=Date.now(); document.querySelectorAll('.cam img').forEach(img=>{ img.src=img.src.replace(/t=\d+/,'t='+bust); }); },300000);
+render();
+</script>
+</body>
+</html>
