@@ -63,7 +63,7 @@ li{margin:8px 0;max-width:68ch}ul{padding-left:20px}
 <section id="buy"><h2>Buy list</h2><p id="btot"></p><div class="card scroll"><table><thead><tr><th><span class="mut">Got it</span></th><th>Item</th><th>Estimate</th></tr></thead><tbody id="bl"></tbody></table></div><p class="mut"><small>Pen, electric and water prices are from your Dec 28, 2026 parts list. The steer price is an estimate from a 2026 Montana auction report.</small></p></section>
 
 <section id="watch"><h2>Watch-outs</h2><ul>
-<li><b>Steer size decides whether Oct 1 works.</b> At about 1.7 lb a day on grass, 125 days adds roughly 210 lb. To finish near 1,100 lb you need to buy at about 900 lb, not a 600 lb calf. (<a href="https://www.ag.ndsu.edu/dickinsonrec/archive/documents/grassland/beeftalk-articles/www-beeftalk-com-archive-bt675-htm.pdf">NDSU grazing trial</a>)</li>
+<li><b>Steer size decides whether Oct 1 works.</b> At about 1.7 lb a day on grass, about 130 days adds roughly 220 lb. To finish near 1,100 lb you need to buy at about 900 lb, not a 600 lb calf. (<a href="https://www.ag.ndsu.edu/dickinsonrec/archive/documents/grassland/beeftalk-articles/www-beeftalk-com-archive-bt675-htm.pdf">NDSU grazing trial</a>)</li>
 <li><b>Keep the pen standing until the steers leave.</b> The parts list moves its gates into the perimeter fence, but you need the pen to load them for the butcher. Move the gates afterward.</li>
 <li><b>Electric is the only barrier most of the summer.</b> Boards go up through August, so the steers stay inside a hot two-strand paddock the whole time. Board any road side first.</li>
 <li><b>Brand inspection.</b> Montana requires it before cattle change owners, cross a county line, or are slaughtered at a licensed plant. (<a href="https://liv.mt.gov/Brands-Enforcement/Inspection-Requirements">Department of Livestock</a>)</li>
@@ -81,17 +81,19 @@ const D3={brooder:'https://claude.ai/artifact/UjYtPtAHKckMHVX9miswWz',tractor:'h
 // id, project, date, task, details, moves with opening date, 3D design
 const T=[
 ['s1','steer','2027-01-08','Book a butcher for two steers','Do this first. The valley plants fill up well ahead. Try Lower Valley Processing in Kalispell (406-752-2846), Vandevanter Meats in Columbia Falls, and Farm-To-Market Pork in Kalispell. Ask for the week of Sept 20 first and Oct 1 second. Ask: hang days, finish date, minimum weight, whether they can come to you, and who handles brand inspection.'],
-['s2','steer','2027-02-01','Choose where to buy: rancher or auction','A local rancher may hold two steers for you at the right size, possibly already used to electric fence. Ask for calm steers around 900 lb. At auction, assume they have never seen a hot wire.'],
-['s3','steer','2027-03-15','Line up a trailer and a vet','You need a haul in around May 24 and a haul out around Sept 30. Own, borrow or hire.'],
-['s4','steer','2027-04-26','Order the electric fence kit','Solar energizer (1 joule), two reels, two polybraid spools, 60 step-in posts, three ground rods. Time delivery for the week the season opens.',1],
+['s2','steer','2027-01-20','Choose where to buy: rancher or auction','A local rancher may hold two steers for you at the right size, possibly already used to electric fence. Ask for calm steers around 900 lb. At auction, assume they have never seen a hot wire.'],
+['s21','steer','2027-02-22','Reserve two steers with a deposit','Ask the rancher to keep them until about May 17 and agree a daily or monthly boarding price in writing. Ask who carries the risk if one gets sick or dies. Get age, weight, vaccinations and what they have been fed.'],
+['s3','steer','2027-03-08','Line up a trailer and a vet','You need a haul in around May 17 and a haul out around Sept 30. Own, borrow or hire.'],
+['s4','steer','2027-04-12','Order the electric fence kit','Solar energizer (1 joule), two reels, two polybraid spools, 60 step-in posts, three ground rods. Have it delivered to someone local, or held, so it is there when you arrive.',1],
+['s22','steer','2027-04-28','Reserve pen panels and gates, and call 811','Have Murdoch\'s hold the order for pickup May 11. Call 811 from home so the pen area is marked before you drive T-posts.',1],
 ['s5','steer','2027-05-11','Buy pen panels, gates, T-posts and chain','All at Murdoch\'s Kalispell on the parts list. Call ahead to check stock, especially the hinge kits and the post pounder.',1],
-['s6','steer','2027-05-15','Build the holding pen','About 20 x 36 ft: five 12-ft panels, three 12-ft gates, two 8-ft gates, chained at the joints with T-posts. Put it where a trailer can back up to a 12-ft gate. Call 811 before driving T-posts.',1],
-['s7','steer','2027-05-18','Set the charger and run one hot strand inside the pen','Three ground rods about 10 ft apart in the dampest spot. Run the strand 32 to 36 in high and 12 to 18 in inside the panels. Test for at least 3,000 volts at the far end, then leave it off until training day.',1],
-['s8','steer','2027-05-20','Set out water, mineral and a few hay bales','100-gal tank, mineral tub, hay for pen days only.',1],
-['s9','steer','2027-05-22','Build the first paddock before the steers arrive','About 2 acres, two strands, step-in posts every 25 to 30 ft. Test voltage at the far end.',1],
-['s10','steer','2027-05-24','Bring the steers home to the holding pen','Get the brand inspection and bill of sale and keep both. Let them settle one to two days on hay and water with the strand off. Watch for droopy ears, cough or poor appetite for two weeks.',1],
-['s11','steer','2027-05-26','Turn on the pen strand and train them','Two to three days. Don\'t turn them out until both have touched it and backed away.',1],
-['s12','steer','2027-05-29','Turn out onto the first paddock','Turn out in the morning and stay to watch. Then move to fresh grass every few days, and check water and voltage daily.',1],
+['s6','steer','2027-05-13','Build the holding pen','About 20 x 36 ft: five 12-ft panels, three 12-ft gates, two 8-ft gates, chained at the joints with T-posts. Put it where a trailer can back up to a 12-ft gate. Wait for the 811 marks before driving T-posts.',1],
+['s7','steer','2027-05-14','Set the charger and run one hot strand inside the pen','Three ground rods about 10 ft apart in the dampest spot. Run the strand 32 to 36 in high and 12 to 18 in inside the panels. Test for at least 3,000 volts at the far end, then leave it off until training day.',1],
+['s8','steer','2027-05-14','Set out water, mineral and a few hay bales','100-gal tank, mineral tub, hay for pen days only.',1],
+['s9','steer','2027-05-15','Build the first paddock before the steers arrive','About 2 acres, two strands, step-in posts every 25 to 30 ft. Test voltage at the far end.',1],
+['s10','steer','2027-05-17','Bring the steers home to the holding pen','Get the brand inspection and bill of sale and keep both. Let them settle one to two days on hay and water with the strand off. Watch for droopy ears, cough or poor appetite for two weeks.',1],
+['s11','steer','2027-05-19','Turn on the pen strand and train them','Two to three days. Don\'t turn them out until both have touched it and backed away.',1],
+['s12','steer','2027-05-22','Turn out onto the first paddock','Only if the grass is about 6 to 8 in tall; otherwise keep them in the pen on hay a few more days. Turn out in the morning and stay to watch. Then move to fresh grass every few days, and check water and voltage daily.',1],
 ['s13','steer','2027-07-15','Weigh-tape the steers','Write the weight in the note. They should be up roughly 80 lb since arrival.'],
 ['s14','steer','2027-08-20','Decide: harvest on schedule or not','Weigh-tape again and ask the butcher or vet to look at finish. If they are light, choose between feeding, a later date, or selling. Check fly product labels for slaughter withdrawal times.'],
 ['s15','steer','2027-09-10','Send cut sheet and sort out freezers','Two finished steers is very roughly 700 to 800 lb of wrapped beef, about 25 cubic ft. Decide where it goes. If you want to sell part, ask the butcher how shares must be set up before slaughter.'],
@@ -104,7 +106,7 @@ const T=[
 ['f2','fence','2027-02-15','Confirm property lines, easements and neighbor fence','Get the neighbor\'s OK to use their fence on the shared side.'],
 ['f3','fence','2027-02-28','Sign the post driver for early June','Get the date in writing. This sets when you can start boards.'],
 ['f4','fence','2027-04-15','Order boards and screws','Counts are in the fence section above. Order for delivery around June 14, dropped in several piles along the line.'],
-['f5','fence','2027-05-14','Flag the line, corners and openings','Mark driveway, tractor, trailer and wildlife openings. Gate openings need a full 12 ft or 8 ft between post faces.',1],
+['f5','fence','2027-05-24','Flag the line, corners and openings','Mark driveway, tractor, trailer and wildlife openings. Gate openings need a full 12 ft or 8 ft between post faces.',1],
 ['f6','fence','2027-05-27','Call 811 to mark utilities','At least a few business days before posts go in. Private lines, such as power to outbuildings, are not marked by 811.'],
 ['f7','fence','2027-06-07','Posts driven (contractor, about 2 weeks)','Be there for the first day to check line and height: 42 to 48 in, with the bottom rail 16 to 18 in up for wildlife.'],
 ['f8','fence','2027-07-09','Boards: 625 ft up','About 250 ft a week from June 21. Start with any road side.'],
