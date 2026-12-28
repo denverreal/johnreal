@@ -123,7 +123,7 @@ const T=[
 ['f12','fence','2027-10-05','Move the pen gates into the perimeter fence','After the steers are gone. Stack the panels for next year.'],
 ['f13','fence','2027-10-15','Set the fence for winter','Chain gates open and flat for deer and elk. Take down electric strands and store the charger.'],
 ['b1','bird','2027-02-15','Choose bird type and count','An 8 x 8 tractor suits about 25 meat birds. You are processing them yourself, so start with a number you can finish in a morning.'],
-['b14','bird','2027-02-22','Ask about borrowing a scalder and plucker','See Chickens in Who to call. If you can borrow them for July 27 and Aug 31, skip buying a plucker.'],
+['b14','bird','2027-05-25','Order the electric scalder and tub plucker','Scalder: Roots & Harvest 13 gal, 120 V, 12.5 amps. Plucker: Yardbird 21833, 20 in tub, 120 V. Check that you have two separate outdoor circuits, one for each.'],
 ['b2','bird','2027-03-15','Order chicks for June 1 and July 6','Two batches of 25 with one brooder and one tractor.'],
 ['b3','bird','2027-05-19','Buy brooder materials','Use the shopping list in the 3D design.',1,'brooder'],
 ['b4','bird','2027-05-27','Build and paint the brooder','Let paint dry and air out for several days before chicks go in.',1,'brooder'],
@@ -133,10 +133,10 @@ const T=[
 ['b8','bird','2027-06-20','Build the chicken tractor','Build the two side walls flat, stand them up, then add cross members.',0,'tractor'],
 ['b9','bird','2027-06-22','Move batch 1 to the tractor','At about 3 weeks if feathered. Watch cold nights. Pull it forward one length daily.'],
 ['b10','bird','2027-07-06','Batch 2 chicks arrive','Clean the brooder first.'],
-['b15','bird','2027-07-05','Buy processing supplies','See Chicken processing in the buy list. Order the plucker, cones and bags by mid June if shipping.'],
-['b16','bird','2027-07-26','Set up and take feed away overnight','Pull feed 8 to 12 hours ahead; leave water. Set up outdoors in shade with a hose, a GFCI outlet for the plucker and lots of ice. Never run the propane burner indoors.'],
+['b15','bird','2027-07-05','Buy the remaining processing supplies and test the machines','See Chicken processing in the buy list. Fill the scalder and time how long it takes to reach 150 F. Run the plucker empty.'],
+['b16','bird','2027-07-26','Set up and take feed away overnight','Pull feed 8 to 12 hours ahead; leave water. Set up outdoors in shade with a hose and lots of ice. Put the scalder and plucker on separate GFCI-protected circuits, with no extension cord on the scalder. Always fill the scalder before switching it on. Hot tap water saves an hour or more of heating.'],
 ['b11','bird','2027-07-27','Process batch 1 and move batch 2 out','Eight weeks old. Start early while it is cool and have one helper. Order: cone, scald at 145 to 150 F for 1 to 1.5 minutes, pluck, gut, rinse, chill. Get birds to 40 F or below within 4 hours. Keep the gutting table and knives apart from the plucking side. Rest birds cold for a day, then bag and freeze. Bears: seal the waste and take it to the landfill the same day.'],
-['b17','bird','2027-08-30','Set up again and take feed away overnight','Same setup as batch 1. Buy ice and propane.'],
+['b17','bird','2027-08-30','Set up again and take feed away overnight','Same setup as batch 1. Buy ice.'],
 ['b12','bird','2027-08-31','Process batch 2','Eight weeks old. Same steps as batch 1.'],
 ['b13','bird','2027-10-08','Take apart and store the brooder and tractor',''],
 ['t1','turk','2027-03-01','Order poults and plan a second brooder','They arrive the same week as the chicks and need to be kept apart.'],
@@ -159,8 +159,8 @@ const W=[
 ['w9','Animal care','Large-animal vet','','Pick one before the steers arrive.'],
 ['w10','Hauling','Stock trailer or hauler','','Needed for pickup in May and the butcher in the fall.'],
 ['w11','Inspection','Local brand inspector','','The Department of Livestock can tell you who covers Flathead County.'],
-['w14','Chickens','Montana Poultry Growers Co-op, Polson','406-250-6772','Ask if they lend or rent a scalder and plucker for home use, and if the Hamilton plant still takes birds. Their listings are old, so confirm.'],
-['w15','Chickens','Lake County Community Development, Ronan','406-676-5901','Extension 4. An older co-op manual says they manage the small poultry equipment.'],
+['w14','Chickens','Montana Poultry Growers Co-op, Polson','406-250-6772','Backup only, since you are buying your own equipment. Their listings are old, so confirm.'],
+['w15','Chickens','Lake County Community Development, Ronan','406-676-5901','Extension 4. Backup only. An older co-op manual says they manage loaner poultry equipment.'],
 ['w12','Fence','Post-driving contractor','','Get at least two quotes for 2,500 ft.'],
 ['w13','Fence','Utility marking','811','Once for the pen, once for the fence line.']];
 const WF=['Steers','Butcher','Fence','Animal care','Hauling','Inspection','Chickens','Other'],WS=['To call','Left message','Talked','Follow up','Not a fit'];
@@ -169,7 +169,7 @@ const B=[['Holding pen',[['5 Priefert Premier panels, 64 in x 12 ft',1349.95],['
 ['Steers and care',[['2 steers, about 900 lb each',6200],['Stock tank, 100 gal',154.99],['Mineral tub and mineral',65],['Fly control, bucket, hay bales',40],['Butcher fees',null],['Hauling in and out',null],['Freezer space, about 25 cubic ft',null]]],
 ['Builds',[['Cattle shade materials',450],['Chicken tractor materials',363],['Brooder materials',null],['Chicks, feed, waterers, heat',null]]],
 ['Perimeter fence',[['Posts, driven by contractor',null],['Boards and screws',null]]],
-['Chicken processing',[['Plucker, 1 to 2 bird tub (skip if you borrow one)',500],['2 restraining cones',90],['Propane burner and 40 qt or larger pot',90],['Instant-read thermometer',15],['Knives and sharpener',75],['60 shrink bags',45],['Washable folding table',70],['2 large tubs or coolers for chilling',60],['Ice and propane for two days',40],['Gloves, aprons, buckets, waste bags',40]]]];
+['Chicken processing',[['Tub plucker: Yardbird 21833, 20 in, electric',500],['2 restraining cones',90],['Electric scalder: Roots & Harvest, 13 gal',340],['Instant-read thermometer',15],['Knives and sharpener',75],['60 shrink bags',45],['Washable folding table',70],['2 large tubs or coolers for chilling',60],['Ice for two days',30],['Gloves, aprons, buckets, waste bags',40]]]];
 let S={done:{},dates:{},notes:{},custom:[],got:{},who:{},people:[],posts:0,boards:0,rails:'3',sp:'8',arr:'2027-05-10',turk:false,hide:false,hd:'2027-10-01',hh:14,hc:5,he:'2027-10-20'};
 const DEF=JSON.stringify(S);let store=true;
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){store=false}
