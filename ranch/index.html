@@ -46,10 +46,10 @@ li{margin:8px 0;max-width:68ch}ul{padding-left:20px}
 
 <section id="next"><h2>Do next</h2><div class="card" id="nextl"></div></section>
 
-<section id="fence"><h2>Perimeter fence: 2,500 ft</h2><p class="mut">Log footage as it goes up. Posts first, then your boards.</p>
+<section id="fence"><h2 id="fh">Perimeter fence</h2><p class="mut">Log footage as it goes up. Posts first, then your boards.</p>
 <div class="card"><svg id="fsvg" viewBox="0 0 1000 80" width="100%" role="img" aria-label="Fence progress"></svg><p id="ftxt"></p>
-<div class="row"><label>Posts driven (ft)<input id="fp" type="number" min="0" max="2500" step="8" inputmode="numeric"></label><label>Boards up (ft)<input id="fb" type="number" min="0" max="2500" step="8" inputmode="numeric"></label>
-<label>Rails<select id="fr"><option>3</option><option>4</option></select></label><label>Post spacing<select id="fs"><option value="8">8 ft</option><option value="10">10 ft</option></select></label></div><p id="fmat"></p></div></section>
+<div class="row"><label>Posts driven (ft)<input id="fp" type="number" min="0" step="8" inputmode="numeric"></label><label>Boards up (ft)<input id="fb" type="number" min="0" step="8" inputmode="numeric"></label>
+<label>Fence length (ft)<input id="fl" type="number" min="100" max="20000" step="10" inputmode="numeric"></label><label>Rails<select id="fr"><option>3</option><option>4</option></select></label><label>Post spacing<select id="fs"><option value="8">8 ft</option><option value="10">10 ft</option></select></label></div><p id="fmat"></p></div></section>
 
 <section id="time"><h2>Timeline</h2><p class="mut">Yellow marks the parts where a slip moves everything behind it.</p><div class="card scroll" tabindex="0" aria-label="Season timeline, scrolls sideways"><div class="gantt" id="gantt"></div></div></section>
 
@@ -109,17 +109,18 @@ const T=[
 ['s18','steer','2027-09-30','Haul the steers to the butcher','Many plants want drop-off the day before.'],
 ['s19','steer','2027-10-01','Harvest','Moves earlier if you get the September slot.'],
 ['s20','steer','2027-10-19','Pick up the beef','Call around Oct 11 for a firm date.'],
-['f1','fence','2027-01-15','Confirm the fence quote and the post driver','Montana Fence quote is from Aug 3, 2026, so ask for current prices, delivery and lead time. It covers about 2,900 ft; ask for a count for 2,500 ft less gates. Post driving is $10 each: ask if that includes travel, corners and rocky ground.'],
+['f1','fence','2027-01-15','Confirm the fence quote and the post driver','Montana Fence quote is from Aug 3, 2026, so ask for current prices, delivery and lead time. It covers about 2,900 ft with almost no spare rails. Measure the line, subtract gate openings, then settle the count. Post driving is $10 each: ask if that includes travel, corners and rocky ground.'],
 ['f2','fence','2027-02-15','Confirm property lines, easements and neighbor fence','Get the neighbor\'s OK to use their fence on the shared side.'],
 ['f3','fence','2027-02-28','Sign the post driver for early June','Get the date in writing. This sets when you can start boards.'],
 ['f4','fence','2027-04-15','Order posts, rails and screws','Posts need to arrive before June 7. Have the rails dropped in several piles along the line around June 14.'],
+['f14','fence','2027-01-10','Measure the fence line','Use the county property map or a phone mapping app to measure the whole line and each gate opening. Put the length in the fence section above.'],
 ['f5','fence','2027-05-24','Flag the line, corners and openings','Mark driveway, tractor, trailer and wildlife openings. Gate openings need a full 12 ft or 8 ft between post faces.',1],
 ['f6','fence','2027-05-27','Call 811 to mark utilities','At least a few business days before posts go in. Private lines, such as power to outbuildings, are not marked by 811.'],
 ['f7','fence','2027-06-07','Posts driven (contractor, about 2 weeks)','Be there for the first day to check line and height: 42 to 48 in, with the bottom rail 16 to 18 in up for wildlife.'],
-['f8','fence','2027-07-09','Boards: 625 ft up','About 250 ft a week from June 21. Start with any road side.'],
-['f9','fence','2027-07-27','Boards: 1,250 ft up','Halfway.'],
-['f10','fence','2027-08-13','Boards: 1,875 ft up',''],
-['f11','fence','2027-08-31','Boards: all 2,500 ft up','September is your cushion.'],
+['f8','fence','2027-07-09','Boards: one quarter up','At 2,900 ft, about 285 ft a week from June 21. Start with any road side.'],
+['f9','fence','2027-07-27','Boards: half up',''],
+['f10','fence','2027-08-13','Boards: three quarters up',''],
+['f11','fence','2027-08-31','Boards: all up','September is your cushion.'],
 ['f12','fence','2027-10-05','Move the pen gates into the perimeter fence','After the steers are gone. Stack the panels for next year.'],
 ['f13','fence','2027-10-15','Set the fence for winter','Chain gates open and flat for deer and elk. Take down electric strands and store the charger.'],
 ['b1','bird','2027-02-15','Choose bird type and count','An 8 x 8 tractor suits about 25 meat birds. You are processing them yourself, so start with a number you can finish in a morning.'],
@@ -171,7 +172,7 @@ const B=[['Holding pen',[['5 Priefert Premier panels, 64 in x 12 ft',1349.95],['
 ['Builds',[['Cattle shade materials',450],['Chicken tractor materials',363],['Brooder materials',null],['Chicks, feed, waterers, heat',null]]],
 ['Perimeter fence',[['366 treated posts, 6-7 in x 7 ft',7466.40],['543 half-round treated rails, 5 in x 16 ft',11375.85],['5 cartons of 5 in lag screws',872.85],['Post driving, 366 at $10',3660]]],
 ['Chicken processing',[['Tub plucker: Rite Farm Extra Large, 22.5 in, electric',750],['2 restraining cones',90],['Electric scalder: Rite Farm 15 gal, 120 V',500],['Instant-read thermometer',15],['Knives and sharpener',75],['60 shrink bags',45],['Washable folding table',70],['2 large tubs or coolers for chilling',60],['Ice for two days',30],['Gloves, aprons, buckets, waste bags',40]]]];
-let S={done:{},dates:{},notes:{},custom:[],got:{},who:{},people:[],posts:0,boards:0,rails:'3',sp:'8',arr:'2027-05-10',turk:false,hide:false,hd:'2027-10-01',hh:14,hc:5,he:'2027-10-20'};
+let S={done:{},dates:{},notes:{},custom:[],got:{},who:{},people:[],posts:0,boards:0,rails:'3',len:2900,sp:'8',arr:'2027-05-10',turk:false,hide:false,hd:'2027-10-01',hh:14,hc:5,he:'2027-10-20'};
 const DEF=JSON.stringify(S);let store=true;
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){store=false}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){if(store)say('This browser is not saving. Use Copy progress link before you close the page.');store=false}};
@@ -202,12 +203,12 @@ function up(){save();const a=tasks(),open=a.filter(x=>!S.done[x.id]);
   return el('div',{className:'card'},el('div',{className:'grp'},el('h3',{textContent:P[p]}),el('span',{className:'mut',textContent:g.filter(x=>S.done[x.id]).length+' of '+g.length+' done'})),...v.map(x=>row(x)))}));
  $('tk').textContent=S.turk?'Remove turkeys':'Add turkeys to the plan';$('hd2').textContent=S.hide?'Show finished tasks':'Hide finished tasks';
  fence();gantt(a);harv();buy();who()}
-function fence(){let h='';const n=50;for(let i=0;i<n;i++){const x=6+i*(988/n),f=(i+1)*50;for(let r=0;r<+S.rails;r++)h+=`<rect x="${x}" y="${14+r*(S.rails=='4'?12:16)}" width="${988/n}" height="7" fill="var(${S.boards>=f?'--green':'--line'})" opacity="${S.boards>=f?1:.55}"/>`}
- for(let i=0;i<=n;i++)h+=`<rect x="${3+i*(988/n)}" y="6" width="6" height="68" rx="1" fill="var(${S.posts>0&&S.posts>=i*50?'--ink':'--line'})"/>`;$('fsvg').innerHTML=h;
- $('ftxt').textContent=`Posts ${S.posts.toLocaleString()} ft. Boards ${S.boards.toLocaleString()} ft, ${Math.round(S.boards/25)}% done, ${(2500-S.boards).toLocaleString()} ft to go.`;
+function fence(){$('fh').textContent=`Perimeter fence: ${S.len.toLocaleString()} ft`;let h='';const n=50;for(let i=0;i<n;i++){const x=6+i*(988/n),f=(i+1)*S.len/n;for(let r=0;r<+S.rails;r++)h+=`<rect x="${x}" y="${14+r*(S.rails=='4'?12:16)}" width="${988/n}" height="7" fill="var(${S.boards>=f?'--green':'--line'})" opacity="${S.boards>=f?1:.55}"/>`}
+ for(let i=0;i<=n;i++)h+=`<rect x="${3+i*(988/n)}" y="6" width="6" height="68" rx="1" fill="var(${S.posts>0&&S.posts>=i*S.len/n?'--ink':'--line'})"/>`;$('fsvg').innerHTML=h;
+ $('ftxt').textContent=`Posts ${S.posts.toLocaleString()} ft. Boards ${S.boards.toLocaleString()} ft, ${Math.floor(S.boards/S.len*100)}% done, ${(S.len-S.boards).toLocaleString()} ft to go.`;
  const end=ms('2027-08-31'),st=Math.max(now(),ms('2027-06-21')),w=(end-st)/DAY/7;
- const sp=+S.sp,bl=sp*2,bd=Math.ceil(2500/bl)*S.rails;
- $('fmat').textContent=`At ${sp} ft spacing with ${S.rails} rails: about ${Math.ceil(2500/sp)+1} posts and ${bd} boards at ${bl} ft (${Math.ceil(bd*1.1)} with 10% extra), before subtracting gates. `+(S.boards>=2500?'':w>.5?`Finishing by Aug 31 takes about ${Math.ceil((2500-S.boards)/w)} ft a week${now()<ms('2027-06-21')?' from June 21':''}.`:'The Aug 31 target has passed.')}
+ const sp=+S.sp,bl=sp*2,bd=Math.ceil(S.len/bl)*S.rails;
+ $('fmat').textContent=`At ${sp} ft spacing with ${S.rails} rails: about ${Math.ceil(S.len/sp)+1} posts and ${bd} boards at ${bl} ft (${Math.ceil(bd*1.1)} with 10% extra), before subtracting gates. `+(S.boards>=S.len?'':w>.5?`Finishing by Aug 31 takes about ${Math.ceil((S.len-S.boards)/w)} ft a week${now()<ms('2027-06-21')?' from June 21':''}.`:'The Aug 31 target has passed.')}
 function gantt(a){const s=ms('2027-05-01'),e=ms('2027-11-01'),pc=m=>Math.min(100,Math.max(0,(m-s)/(e-s)*100)),g=id=>{const x=a.find(t=>t.id==id);return x?ms(x.d):s};
  const R=[['Steers',[['Pen and train',g('s5'),g('s12'),1],['Graze and rotate',g('s12'),g('s18')],['Butcher',ms(S.hd),ms(S.hd)+(num(S.hh,0,40)+num(S.hc,0,40))*DAY,1]]],
  ['Fence',[['Posts',g('f7'),g('f7')+13*DAY,1],['You install boards',g('f7')+14*DAY,g('f11')],['Gates',g('f12'),g('f13')]]],
@@ -237,7 +238,7 @@ function buy(){let tot=0,left=0,un=0;const o=[];B.forEach(([c,it],i)=>{const c1=
 let tm;function say(t,btns){const m=$('msg');m.replaceChildren(el('div',{textContent:t}),...(btns||[]));m.hidden=false;clearTimeout(tm);if(!btns)tm=setTimeout(()=>m.hidden=true,6000)}
 const bind=(i,k,f)=>{const e=$(i);e.value=S[k];e.onchange=()=>{const v=f(e.value);if(v==null){e.value=S[k];return}S[k]=v;e.value=v;up()}};
 const dt=v=>ok(v)?v:null;
-function init(){bind('fp','posts',v=>num(v,0,2500));bind('fb','boards',v=>num(v,0,2500));bind('fr','rails',v=>v);bind('fs','sp',v=>v);bind('arr','arr',dt);bind('hd','hd',dt);bind('he','he',dt);bind('hh','hh',v=>num(v,0,40));bind('hc','hc',v=>num(v,0,40));up()}
+function init(){bind('fp','posts',v=>num(v,0,S.len));bind('fb','boards',v=>num(v,0,S.len));bind('fl','len',v=>{const n=num(v,100,20000);S.posts=Math.min(S.posts,n);S.boards=Math.min(S.boards,n);$('fp').value=S.posts;$('fb').value=S.boards;return n});bind('fr','rails',v=>v);bind('fs','sp',v=>v);bind('arr','arr',dt);bind('hd','hd',dt);bind('he','he',dt);bind('hh','hh',v=>num(v,0,40));bind('hc','hc',v=>num(v,0,40));up()}
 $('tk').onclick=()=>{S.turk=!S.turk;up()};$('hd2').onclick=()=>{S.hide=!S.hide;up()};
 for(const p in P)$('ap').append(el('option',{value:p,textContent:P[p]}));
 $('add').onsubmit=e=>{e.preventDefault();if(!ok($('ad').value))return;const p=$('ap').value;if(p=='turk')S.turk=true;S.custom.push({id:'c'+Date.now(),p,t:$('at').value.trim(),n:'',d:$('ad').value});$('at').value='';up();say('Task added.')};
@@ -247,7 +248,7 @@ $('ics').onclick=()=>{const q=t=>t.replace(/([\\,;])/g,'\\$1').replace(/\n/g,'\\
  const l=el('a',{href:URL.createObjectURL(new Blob([o.join('\r\n')],{type:'text/calendar'})),download:'ranch-2027.ics'});document.body.append(l);l.click();l.remove()};
 function incoming(){const m=location.hash.match(/^#s=(.+)/);if(!m)return;let n;try{n=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))))}catch(e){say('That progress link is damaged. Copy a fresh one.');return}
  const c=JSON.parse(DEF);for(const k in c)if(n[k]!=null&&typeof n[k]==typeof c[k]&&Array.isArray(n[k])==Array.isArray(c[k]))c[k]=n[k];
- for(const k of['arr','hd','he'])if(!ok(c[k]))c[k]=JSON.parse(DEF)[k];c.custom=c.custom.filter(x=>x&&P[x.p]&&ok(x.d)&&typeof x.t=='string'&&typeof x.id=='string');c.people=c.people.filter(x=>x&&typeof x.id=='string'&&typeof x.n=='string'&&typeof x.p=='string'&&WF.includes(x.f));if(c.rails!='4')c.rails='3';if(c.sp!='10')c.sp='8';c.posts=num(c.posts,0,2500);c.boards=num(c.boards,0,2500);
+ for(const k of['arr','hd','he'])if(!ok(c[k]))c[k]=JSON.parse(DEF)[k];c.custom=c.custom.filter(x=>x&&P[x.p]&&ok(x.d)&&typeof x.t=='string'&&typeof x.id=='string');c.people=c.people.filter(x=>x&&typeof x.id=='string'&&typeof x.n=='string'&&typeof x.p=='string'&&WF.includes(x.f));if(c.rails!='4')c.rails='3';if(c.sp!='10')c.sp='8';c.len=num(c.len,100,20000);c.posts=num(c.posts,0,c.len);c.boards=num(c.boards,0,c.len);
  const fin=()=>{history.replaceState(null,'',location.pathname);$('msg').hidden=true};
  const y=el('button',{textContent:'Load it'}),z=el('button',{textContent:'Keep mine'});y.onclick=()=>{S=c;init();fin()};z.onclick=fin;say('Load the progress in this link? It replaces what is saved in this browser.',[y,z])}
 init();incoming();addEventListener('hashchange',incoming);
