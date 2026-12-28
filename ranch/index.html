@@ -64,7 +64,7 @@ li{margin:8px 0;max-width:68ch}ul{padding-left:20px}
 <div id="groups"></div>
 <form class="card" id="add"><h3>Add a task</h3><div class="row"><label style="flex:1 1 220px">Task<input id="at" required maxlength="160" style="max-width:none;width:100%"></label><label>Project<select id="ap"></select></label><label>Due<input id="ad" type="date" required></label><button class="pri">Add task</button></div></form></section>
 
-<section id="buy"><h2>Buy list</h2><p id="btot"></p><div class="card scroll"><table><thead><tr><th><span class="mut">Got it</span></th><th>Item</th><th>Estimate</th></tr></thead><tbody id="bl"></tbody></table></div><p class="mut"><small>Pen, electric and water prices are from your Dec 28, 2026 parts list. The steer price is an estimate from a 2026 Montana auction report.</small></p></section>
+<section id="buy"><h2>Buy list</h2><p id="btot"></p><div class="card scroll"><table><thead><tr><th><span class="mut">Got it</span></th><th>Item</th><th>Estimate</th></tr></thead><tbody id="bl"></tbody></table></div><p class="mut"><small>Pen, electric and water prices are from your Dec 28, 2026 parts list. The steer price is an estimate from a 2026 Montana auction report. Processing supplies are rough estimates.</small></p></section>
 
 <section id="watch"><h2>Watch-outs</h2><ul>
 <li><b>Steer size decides whether Oct 1 works.</b> At about 1.7 lb a day on grass, about 130 days adds roughly 220 lb. To finish near 1,100 lb you need to buy at about 900 lb, not a 600 lb calf. (<a href="https://www.ag.ndsu.edu/dickinsonrec/archive/documents/grassland/beeftalk-articles/www-beeftalk-com-archive-bt675-htm.pdf">NDSU grazing trial</a>)</li>
@@ -84,7 +84,7 @@ const P={steer:'Steers',fence:'Perimeter fence',bird:'Chickens',turk:'Turkeys (m
 const D3={brooder:'https://claude.ai/artifact/UjYtPtAHKckMHVX9miswWz',tractor:'https://claude.ai/artifact/VhKgWx5rgArwp9JjWJmdix',shade:'https://claude.ai/artifact/NxBzjML9MixMRZE4uMW9Kt'};
 // id, project, date, task, details, moves with opening date, 3D design
 const T=[
-['s1','steer','2027-01-08','Book a butcher for two steers','Do this first. The valley plants fill up well ahead. Try Lower Valley Processing in Kalispell (406-752-2846), Vandevanter Meats in Columbia Falls, and Farm-To-Market Pork in Kalispell. Ask for the week of Sept 20 first and Oct 1 second. Ask: hang days, finish date, minimum weight, whether they can come to you, and who handles brand inspection.'],
+['s1','steer','2027-01-08','Book a butcher for two steers','Do this first. The valley plants fill up well ahead. Try Lower Valley Processing in Kalispell (406-752-2846), Glacier Processing Cooperative in Columbia Falls (formerly Vandevanter, 406-892-5643), and Farm-To-Market Pork in Kalispell. Ask for the week of Sept 20 first and Oct 1 second. Ask: hang days, finish date, minimum weight, whether they can come to you, and who handles brand inspection.'],
 ['s2','steer','2027-04-20','Call the auction about May sales','Montana Livestock Auction in Ramsay, near Butte: 406-782-1884. Regular sales are on Tuesdays. Confirm there are sales May 18 and May 25, how to register and pay, whether steers sell in ones and twos, and how soon you must load out. They also offer online bidding.'],
 ['r1','steer','2027-02-01','Call around for a rancher with two steers','Work down Who to call. Say: I am looking to buy two steers in mid-May to finish on grass for my own freezer, 850 to 950 lb, calm, raised on grass and hay. Do you have any, or know someone who does?'],
 ['r2','steer','2027-03-15','Follow up with ranchers and agree on terms','Ask age, weight now and in mid-May, feed history, implants, vaccinations, electric fence experience, price per pound, how they are weighed, and delivery. See the steers in person before paying, or have someone you trust look.'],
@@ -122,7 +122,8 @@ const T=[
 ['f11','fence','2027-08-31','Boards: all 2,500 ft up','September is your cushion.'],
 ['f12','fence','2027-10-05','Move the pen gates into the perimeter fence','After the steers are gone. Stack the panels for next year.'],
 ['f13','fence','2027-10-15','Set the fence for winter','Chain gates open and flat for deer and elk. Take down electric strands and store the charger.'],
-['b1','bird','2027-02-15','Choose bird type, count and who processes them','An 8 x 8 tractor suits about 25 meat birds. Decide whether you process at home or book someone.'],
+['b1','bird','2027-02-15','Choose bird type and count','An 8 x 8 tractor suits about 25 meat birds. You are processing them yourself, so start with a number you can finish in a morning.'],
+['b14','bird','2027-02-22','Ask about borrowing a scalder and plucker','See Chickens in Who to call. If you can borrow them for July 27 and Aug 31, skip buying a plucker.'],
 ['b2','bird','2027-03-15','Order chicks for June 1 and July 6','Two batches of 25 with one brooder and one tractor.'],
 ['b3','bird','2027-05-19','Buy brooder materials','Use the shopping list in the 3D design.',1,'brooder'],
 ['b4','bird','2027-05-27','Build and paint the brooder','Let paint dry and air out for several days before chicks go in.',1,'brooder'],
@@ -132,8 +133,11 @@ const T=[
 ['b8','bird','2027-06-20','Build the chicken tractor','Build the two side walls flat, stand them up, then add cross members.',0,'tractor'],
 ['b9','bird','2027-06-22','Move batch 1 to the tractor','At about 3 weeks if feathered. Watch cold nights. Pull it forward one length daily.'],
 ['b10','bird','2027-07-06','Batch 2 chicks arrive','Clean the brooder first.'],
-['b11','bird','2027-07-27','Process batch 1 and move batch 2 out','Eight weeks old.'],
-['b12','bird','2027-08-31','Process batch 2','Eight weeks old.'],
+['b15','bird','2027-07-05','Buy processing supplies','See Chicken processing in the buy list. Order the plucker, cones and bags by mid June if shipping.'],
+['b16','bird','2027-07-26','Set up and take feed away overnight','Pull feed 8 to 12 hours ahead; leave water. Set up outdoors in shade with a hose, a GFCI outlet for the plucker and lots of ice. Never run the propane burner indoors.'],
+['b11','bird','2027-07-27','Process batch 1 and move batch 2 out','Eight weeks old. Start early while it is cool and have one helper. Order: cone, scald at 145 to 150 F for 1 to 1.5 minutes, pluck, gut, rinse, chill. Get birds to 40 F or below within 4 hours. Keep the gutting table and knives apart from the plucking side. Rest birds cold for a day, then bag and freeze. Bears: seal the waste and take it to the landfill the same day.'],
+['b17','bird','2027-08-30','Set up again and take feed away overnight','Same setup as batch 1. Buy ice and propane.'],
+['b12','bird','2027-08-31','Process batch 2','Eight weeks old. Same steps as batch 1.'],
 ['b13','bird','2027-10-08','Take apart and store the brooder and tractor',''],
 ['t1','turk','2027-03-01','Order poults and plan a second brooder','They arrive the same week as the chicks and need to be kept apart.'],
 ['t2','turk','2027-05-31','Poults arrive in their own brooder','Do turkey chores before chicken chores each day.'],
@@ -145,7 +149,7 @@ const T=[
 ['h4','shade','2027-10-08','Take off the cloth and store it','Snow will load the cloth if it stays on.']];
 const W=[
 ['w1','Butcher','Lower Valley Processing, Kalispell','406-752-2846','Ask for the week of Sept 20 first, Oct 1 second. Also ask who brings in good grass-fed steers.'],
-['w2','Butcher','Vandevanter Meats, Columbia Falls','',''],
+['w2','Butcher','Glacier Processing Cooperative, Columbia Falls','406-892-5643','Formerly Vandevanter Meats. Processes beef. Ask about membership, hang days and late September dates.'],
 ['w3','Butcher','Farm-To-Market Pork, Kalispell','','Ask whether they take beef.'],
 ['w4','Steers','Paul Guenzler, Ronan','406-261-3566','Local cattle receiving contact for Montana Livestock Auction. Ask who has yearlings.'],
 ['w5','Steers','Flathead Farms','','Sells Highland and Angus beef. Ask if they would sell two live steers.'],
@@ -155,6 +159,8 @@ const W=[
 ['w9','Animal care','Large-animal vet','','Pick one before the steers arrive.'],
 ['w10','Hauling','Stock trailer or hauler','','Needed for pickup in May and the butcher in the fall.'],
 ['w11','Inspection','Local brand inspector','','The Department of Livestock can tell you who covers Flathead County.'],
+['w14','Chickens','Montana Poultry Growers Co-op, Polson','406-250-6772','Ask if they lend or rent a scalder and plucker for home use, and if the Hamilton plant still takes birds. Their listings are old, so confirm.'],
+['w15','Chickens','Lake County Community Development, Ronan','406-676-5901','Extension 4. An older co-op manual says they manage the small poultry equipment.'],
 ['w12','Fence','Post-driving contractor','','Get at least two quotes for 2,500 ft.'],
 ['w13','Fence','Utility marking','811','Once for the pen, once for the fence line.']];
 const WF=['Steers','Butcher','Fence','Animal care','Hauling','Inspection','Chickens','Other'],WS=['To call','Left message','Talked','Follow up','Not a fit'];
@@ -162,7 +168,8 @@ const B=[['Holding pen',[['5 Priefert Premier panels, 64 in x 12 ft',1349.95],['
 ['Electric fence',[['Speedrite S1000 solar energizer',435.99],['2 geared reels',128],['2 polybraid spools, 1,320 ft',158],['60 step-in posts',291.98],['3 ground rods',30],['50 T-post insulators',20],['Gate handles, connectors, fence tester',100]]],
 ['Steers and care',[['2 steers, about 900 lb each',6200],['Stock tank, 100 gal',154.99],['Mineral tub and mineral',65],['Fly control, bucket, hay bales',40],['Butcher fees',null],['Hauling in and out',null],['Freezer space, about 25 cubic ft',null]]],
 ['Builds',[['Cattle shade materials',450],['Chicken tractor materials',363],['Brooder materials',null],['Chicks, feed, waterers, heat',null]]],
-['Perimeter fence',[['Posts, driven by contractor',null],['Boards and screws',null]]]];
+['Perimeter fence',[['Posts, driven by contractor',null],['Boards and screws',null]]],
+['Chicken processing',[['Plucker, 1 to 2 bird tub (skip if you borrow one)',500],['2 restraining cones',90],['Propane burner and 40 qt or larger pot',90],['Instant-read thermometer',15],['Knives and sharpener',75],['60 shrink bags',45],['Washable folding table',70],['2 large tubs or coolers for chilling',60],['Ice and propane for two days',40],['Gloves, aprons, buckets, waste bags',40]]]];
 let S={done:{},dates:{},notes:{},custom:[],got:{},who:{},people:[],posts:0,boards:0,rails:'3',sp:'8',arr:'2027-05-10',turk:false,hide:false,hd:'2027-10-01',hh:14,hc:5,he:'2027-10-20'};
 const DEF=JSON.stringify(S);let store=true;
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){store=false}
