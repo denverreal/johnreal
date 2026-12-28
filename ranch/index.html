@@ -69,7 +69,7 @@ li{margin:8px 0;max-width:68ch}ul{padding-left:20px}
 <section id="watch"><h2>Watch-outs</h2><ul>
 <li><b>Steer size decides whether Oct 1 works.</b> At about 1.7 lb a day on grass, about 130 days adds roughly 220 lb. To finish near 1,100 lb you need to buy at about 900 lb, not a 600 lb calf. (<a href="https://www.ag.ndsu.edu/dickinsonrec/archive/documents/grassland/beeftalk-articles/www-beeftalk-com-archive-bt675-htm.pdf">NDSU grazing trial</a>)</li>
 <li><b>Keep the pen standing until the steers leave.</b> The parts list moves its gates into the perimeter fence, but you need the pen to load them for the butcher. Move the gates afterward.</li>
-<li><b>Electric is the only barrier most of the summer.</b> Boards go up through August, so the steers stay inside a hot two-strand paddock the whole time. Board any road side first.</li>
+<li><b>Electric is the only barrier most of the summer.</b> Boards go up into August, so the steers stay inside a hot two-strand paddock the whole time. Board any road side first.</li>
 <li><b>Brand inspection.</b> Montana requires it before cattle change owners, cross a county line, or are slaughtered at a licensed plant. (<a href="https://liv.mt.gov/Brands-Enforcement/Inspection-Requirements">Department of Livestock</a>)</li>
 <li><b>Turkeys and chickens don't mix.</b> Chickens can carry blackhead, which can kill turkeys. Penn State warns about ground chickens have used in the last three to five years. (<a href="https://extension.psu.edu/small-flock-turkey-production">Penn State</a>)</li>
 <li><b>The 24-inch tractor suits chickens.</b> Turkeys take 16 to 20 weeks and outgrow it, so they need a taller pen.</li>
@@ -117,10 +117,10 @@ const T=[
 ['f5','fence','2027-05-24','Flag the line, corners and openings','Mark driveway, tractor, trailer and wildlife openings. Gate openings need a full 12 ft or 8 ft between post faces.',1],
 ['f6','fence','2027-05-27','Call 811 to mark utilities','At least a few business days before posts go in. Private lines, such as power to outbuildings, are not marked by 811.'],
 ['f7','fence','2027-06-07','Posts driven (contractor, about 2 weeks)','Be there for the first day to check line and height: 42 to 48 in, with the bottom rail 16 to 18 in up for wildlife.'],
-['f8','fence','2027-07-09','Boards: one quarter up','At 2,900 ft, about 285 ft a week from June 21. Start with any road side.'],
-['f9','fence','2027-07-27','Boards: half up',''],
-['f10','fence','2027-08-13','Boards: three quarters up',''],
-['f11','fence','2027-08-31','Boards: all up','September is your cushion.'],
+['f8','fence','2027-07-01','Boards: one quarter up','The pace is 18 boards a day (six 16 ft sections), four days a week, from June 21. Start with any road side.'],
+['f9','fence','2027-07-15','Boards: half up',''],
+['f10','fence','2027-07-28','Boards: three quarters up',''],
+['f11','fence','2027-08-11','Boards: all up','Late August and September are your cushion.'],
 ['f12','fence','2027-10-05','Move the pen gates into the perimeter fence','After the steers are gone. Stack the panels for next year.'],
 ['f13','fence','2027-10-15','Set the fence for winter','Chain gates open and flat for deer and elk. Take down electric strands and store the charger.'],
 ['b1','bird','2027-02-15','Choose bird type and count','An 8 x 8 tractor suits about 25 meat birds. You are processing them yourself, so start with a number you can finish in a morning.'],
@@ -206,9 +206,9 @@ function up(){save();const a=tasks(),open=a.filter(x=>!S.done[x.id]);
 function fence(){$('fh').textContent=`Perimeter fence: ${S.len.toLocaleString()} ft`;let h='';const n=50;for(let i=0;i<n;i++){const x=6+i*(988/n),f=(i+1)*S.len/n;for(let r=0;r<+S.rails;r++)h+=`<rect x="${x}" y="${14+r*(S.rails=='4'?12:16)}" width="${988/n}" height="7" fill="var(${S.boards>=f?'--green':'--line'})" opacity="${S.boards>=f?1:.55}"/>`}
  for(let i=0;i<=n;i++)h+=`<rect x="${3+i*(988/n)}" y="6" width="6" height="68" rx="1" fill="var(${S.posts>0&&S.posts>=i*S.len/n?'--ink':'--line'})"/>`;$('fsvg').innerHTML=h;
  $('ftxt').textContent=`Posts ${S.posts.toLocaleString()} ft. Boards ${S.boards.toLocaleString()} ft, ${Math.floor(S.boards/S.len*100)}% done, ${(S.len-S.boards).toLocaleString()} ft to go.`;
- const end=ms('2027-08-31'),st=Math.max(now(),ms('2027-06-21')),w=(end-st)/DAY/7;
+ const fd=tasks().find(x=>x.id=='f11').d,end=ms(fd),st=Math.max(now(),ms('2027-06-21')),w=(end-st)/DAY/7;
  const sp=+S.sp,bl=sp*2,bd=Math.ceil(S.len/bl)*S.rails;
- $('fmat').textContent=`At ${sp} ft spacing with ${S.rails} rails: about ${Math.ceil(S.len/sp)+1} posts and ${bd} boards at ${bl} ft (${Math.ceil(bd*1.1)} with 10% extra), before subtracting gates. `+(S.boards>=S.len?'':w>.5?`Finishing by Aug 31 takes about ${Math.ceil((S.len-S.boards)/w)} ft a week${now()<ms('2027-06-21')?' from June 21':''}.`:'The Aug 31 target has passed.')}
+ $('fmat').textContent=`At ${sp} ft spacing with ${S.rails} rails: about ${Math.ceil(S.len/sp)+1} posts and ${bd} boards at ${bl} ft (${Math.ceil(bd*1.1)} with 10% extra), before subtracting gates. `+(S.boards>=S.len?'':w>.5?`Finishing by ${fmt(fd)} takes about ${Math.ceil((S.len-S.boards)/w)} ft a week${now()<ms('2027-06-21')?' from June 21':''}.`:`The ${fmt(fd)} target has passed.`)}
 function gantt(a){const s=ms('2027-05-01'),e=ms('2027-11-01'),pc=m=>Math.min(100,Math.max(0,(m-s)/(e-s)*100)),g=id=>{const x=a.find(t=>t.id==id);return x?ms(x.d):s};
  const R=[['Steers',[['Pen and train',g('s5'),g('s12'),1],['Graze and rotate',g('s12'),g('s18')],['Butcher',ms(S.hd),ms(S.hd)+(num(S.hh,0,40)+num(S.hc,0,40))*DAY,1]]],
  ['Fence',[['Posts',g('f7'),g('f7')+13*DAY,1],['You install boards',g('f7')+14*DAY,g('f11')],['Gates',g('f12'),g('f13')]]],
