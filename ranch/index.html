@@ -64,7 +64,7 @@ li{margin:8px 0;max-width:68ch}ul{padding-left:20px}
 <div id="groups"></div>
 <form class="card" id="add"><h3>Add a task</h3><div class="row"><label style="flex:1 1 220px">Task<input id="at" required maxlength="160" style="max-width:none;width:100%"></label><label>Project<select id="ap"></select></label><label>Due<input id="ad" type="date" required></label><button class="pri">Add task</button></div></form></section>
 
-<section id="buy"><h2>Buy list</h2><p id="btot"></p><div class="card scroll"><table><thead><tr><th><span class="mut">Got it</span></th><th>Item</th><th>Estimate</th></tr></thead><tbody id="bl"></tbody></table></div><p class="mut"><small>Pen, electric and water prices are from your Dec 28, 2026 parts list. The steer price is an estimate from a 2026 Montana auction report. Processing supplies are rough estimates.</small></p></section>
+<section id="buy"><h2>Buy list</h2><p id="btot"></p><div class="card scroll"><table><thead><tr><th><span class="mut">Got it</span></th><th>Item</th><th>Estimate</th></tr></thead><tbody id="bl"></tbody></table></div><p class="mut"><small>Pen, electric and water prices are from your Dec 28, 2026 parts list. The steer price is an estimate from a 2026 Montana auction report. Processing supplies are rough estimates. Fence materials are from an Aug 2026 quote.</small></p></section>
 
 <section id="watch"><h2>Watch-outs</h2><ul>
 <li><b>Steer size decides whether Oct 1 works.</b> At about 1.7 lb a day on grass, about 130 days adds roughly 220 lb. To finish near 1,100 lb you need to buy at about 900 lb, not a 600 lb calf. (<a href="https://www.ag.ndsu.edu/dickinsonrec/archive/documents/grassland/beeftalk-articles/www-beeftalk-com-archive-bt675-htm.pdf">NDSU grazing trial</a>)</li>
@@ -109,10 +109,10 @@ const T=[
 ['s18','steer','2027-09-30','Haul the steers to the butcher','Many plants want drop-off the day before.'],
 ['s19','steer','2027-10-01','Harvest','Moves earlier if you get the September slot.'],
 ['s20','steer','2027-10-19','Pick up the beef','Call around Oct 11 for a firm date.'],
-['f1','fence','2027-01-15','Get quotes to drive the posts','Ask for 2,500 ft, post spacing, post size and lead time. At 8 ft spacing that is about 314 posts. Ask how they handle rock.'],
+['f1','fence','2027-01-15','Confirm the fence quote and the post driver','Montana Fence quote is from Aug 3, 2026, so ask for current prices, delivery and lead time. It covers about 2,900 ft; ask for a count for 2,500 ft less gates. Post driving is $10 each: ask if that includes travel, corners and rocky ground.'],
 ['f2','fence','2027-02-15','Confirm property lines, easements and neighbor fence','Get the neighbor\'s OK to use their fence on the shared side.'],
 ['f3','fence','2027-02-28','Sign the post driver for early June','Get the date in writing. This sets when you can start boards.'],
-['f4','fence','2027-04-15','Order boards and screws','Counts are in the fence section above. Order for delivery around June 14, dropped in several piles along the line.'],
+['f4','fence','2027-04-15','Order posts, rails and screws','Posts need to arrive before June 7. Have the rails dropped in several piles along the line around June 14.'],
 ['f5','fence','2027-05-24','Flag the line, corners and openings','Mark driveway, tractor, trailer and wildlife openings. Gate openings need a full 12 ft or 8 ft between post faces.',1],
 ['f6','fence','2027-05-27','Call 811 to mark utilities','At least a few business days before posts go in. Private lines, such as power to outbuildings, are not marked by 811.'],
 ['f7','fence','2027-06-07','Posts driven (contractor, about 2 weeks)','Be there for the first day to check line and height: 42 to 48 in, with the bottom rail 16 to 18 in up for wildlife.'],
@@ -161,14 +161,15 @@ const W=[
 ['w11','Inspection','Local brand inspector','','The Department of Livestock can tell you who covers Flathead County.'],
 ['w14','Chickens','Montana Poultry Growers Co-op, Polson','406-250-6772','Backup only, since you are buying your own equipment. Their listings are old, so confirm.'],
 ['w15','Chickens','Lake County Community Development, Ronan','406-676-5901','Extension 4. Backup only. An older co-op manual says they manage loaner poultry equipment.'],
-['w12','Fence','Post-driving contractor','','Get at least two quotes for 2,500 ft.'],
+['w12','Fence','Post-driving contractor','','$10 per post. Get the June 7 date in writing.'],
+['w16','Fence','Montana Fence, Kalispell','406-755-7650','Quoted posts, rails and lag screws. Ask for updated prices and delivery.'],
 ['w13','Fence','Utility marking','811','Once for the pen, once for the fence line.']];
 const WF=['Steers','Butcher','Fence','Animal care','Hauling','Inspection','Chickens','Other'],WS=['To call','Left message','Talked','Follow up','Not a fit'];
 const B=[['Holding pen',[['5 Priefert Premier panels, 64 in x 12 ft',1349.95],['3 heavy duty gates, 12 ft',749.97],['2 heavy duty gates, 8 ft',379.98],['5 gate hinge kits, 2 in tube',164.95],['25 steel T-posts, 6 ft',164.75],['T-post pounder',79.99],['3 chains, 1/4 in x 10 ft',110.97],['15 quick links',37.35]]],
 ['Electric fence',[['Speedrite S1000 solar energizer',435.99],['2 geared reels',128],['2 polybraid spools, 1,320 ft',158],['60 step-in posts',291.98],['3 ground rods',30],['50 T-post insulators',20],['Gate handles, connectors, fence tester',100]]],
 ['Steers and care',[['2 steers, about 900 lb each',6200],['Stock tank, 100 gal',154.99],['Mineral tub and mineral',65],['Fly control, bucket, hay bales',40],['Butcher fees',null],['Hauling in and out',null],['Freezer space, about 25 cubic ft',null]]],
 ['Builds',[['Cattle shade materials',450],['Chicken tractor materials',363],['Brooder materials',null],['Chicks, feed, waterers, heat',null]]],
-['Perimeter fence',[['Posts, driven by contractor',null],['Boards and screws',null]]],
+['Perimeter fence',[['366 treated posts, 6-7 in x 7 ft',7466.40],['543 half-round treated rails, 5 in x 16 ft',11375.85],['5 cartons of 5 in lag screws',872.85],['Post driving, 366 at $10',3660]]],
 ['Chicken processing',[['Tub plucker: Rite Farm Extra Large, 22.5 in, electric',750],['2 restraining cones',90],['Electric scalder: Rite Farm 15 gal, 120 V',500],['Instant-read thermometer',15],['Knives and sharpener',75],['60 shrink bags',45],['Washable folding table',70],['2 large tubs or coolers for chilling',60],['Ice for two days',30],['Gloves, aprons, buckets, waste bags',40]]]];
 let S={done:{},dates:{},notes:{},custom:[],got:{},who:{},people:[],posts:0,boards:0,rails:'3',sp:'8',arr:'2027-05-10',turk:false,hide:false,hd:'2027-10-01',hh:14,hc:5,he:'2027-10-20'};
 const DEF=JSON.stringify(S);let store=true;
@@ -232,7 +233,7 @@ function who(){const a=W.map(([id,f,n,p,t])=>({id,f,n,p,t})).concat(S.people.map
 $('wadd').onsubmit=e=>{e.preventDefault();const n=$('wn').value.trim();if(!n)return;S.people.push({id:'p'+Date.now(),f:$('wf').value,n,p:$('wp').value.trim()});$('wn').value=$('wp').value='';save();who();say('Contact added.')};
 for(const f of WF)$('wf').append(el('option',{value:f,textContent:f}));
 function buy(){let tot=0,left=0,un=0;const o=[];B.forEach(([c,it],i)=>{const c1=el('td',{colSpan:3,textContent:c});o.push(el('tr',{className:'cat'},c1));it.forEach(([n,p],j)=>{const id=i+'-'+j;tot+=p||0;if(!S.got[id])left+=p||0;if(p==null)un++;const cb=el('input',{type:'checkbox',checked:!!S.got[id],ariaLabel:'Got '+n});cb.onchange=()=>{if(cb.checked)S.got[id]=1;else delete S.got[id];save();buy()};o.push(el('tr',{className:S.got[id]?'got':''},el('td',{},cb),el('td',{textContent:n}),el('td',{textContent:p==null?'Need quote':'$'+Math.round(p).toLocaleString()})))})});
- $('bl').replaceChildren(...o);$('btot').textContent=`About $${Math.round(tot).toLocaleString()} priced so far, $${Math.round(left).toLocaleString()} still to buy. ${un} items need a quote, including the fence, so the full total will be higher.`}
+ $('bl').replaceChildren(...o);$('btot').textContent=`About $${Math.round(tot).toLocaleString()} priced so far, $${Math.round(left).toLocaleString()} still to buy. ${un} items still need a quote, so the full total will be higher.`}
 let tm;function say(t,btns){const m=$('msg');m.replaceChildren(el('div',{textContent:t}),...(btns||[]));m.hidden=false;clearTimeout(tm);if(!btns)tm=setTimeout(()=>m.hidden=true,6000)}
 const bind=(i,k,f)=>{const e=$(i);e.value=S[k];e.onchange=()=>{const v=f(e.value);if(v==null){e.value=S[k];return}S[k]=v;e.value=v;up()}};
 const dt=v=>ok(v)?v:null;
